@@ -1,0 +1,64 @@
+project:
+  type: website
+  output-dir: docs
+  post-render: R/post_render.R
+  render:
+    - index.qmd
+    - plasmids.qmd
+    - transgenics.qmd
+  resources:
+    - supplementary-data/*.xlsx
+    - sequence_maps/*.dna
+    - sequence_maps/*.gb
+    - sequence_maps/*.xdna
+    - assets/catalog.js
+
+website:
+  title: "TaDa-seq Reagent Toolbox"
+  repo-url: https://github.com/JvdAlab/TaDaSeq-Reagents
+  navbar:
+    border: true
+    left:
+      - text: Overview
+        href: index.qmd
+      - text: Plasmids
+        href: plasmids.qmd
+      - text: Transgenics
+        href: transgenics.qmd
+    right:
+      - icon: github
+        href: https://github.com/JvdAlab/TaDaSeq-Reagents
+        aria-label: GitHub repository
+  page-footer:
+    left: "Companion resource for *Targeted DamID-seq for versatile cell-type specific chromatin profiling*"
+    right:
+      - text: Plasmids
+        href: plasmids.qmd
+      - text: Transgenics
+        href: transgenics.qmd
+      - text: "Report an issue"
+        href: https://github.com/JvdAlab/TaDaSeq-Reagents/issues
+
+format:
+  html:
+    theme:
+      light: [cosmo, assets/report-dark.scss]
+      dark: [cosmo, assets/theme-cosmo-dark.scss, assets/report-dark.scss]
+    css: assets/styles.css
+    embed-resources: false
+    html-table-processing: none
+    lang: en-GB
+    page-layout: full
+    toc: false
+    code-fold: false
+    code-tools: false
+    title-block-style: default
+
+engine: knitr
+
+execute:
+  echo: false
+  warning: false
+  message: false
+  error: false
+  cache: false

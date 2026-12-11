@@ -1,0 +1,37 @@
+---
+title: "TaDa-seq Reagent Toolbox"
+subtitle: "Companion reagent catalogue for *Targeted DamID-seq for versatile cell-type specific chromatin profiling*"
+toc: true
+toc-location: right
+toc-depth: 2
+---
+
+Targeted DNA adenine methylation identification sequencing (TaDa-seq) has emerged as a powerful approach for cell-type-specific genome-wide profiling of an increasing number of genomic and chromatin features. Unlike alternative methods, TaDa-seq profiles binding in unfixed living cells and requires low cell numbers, without need for cell-sorting or highly-specific antibodies. In TaDa-seq, a chromatin-associated protein is fused to an *E. coli* DNA adenine methylase (Dam) and expressed under temporal and spatial control. Wherever the Dam-fusion protein associates with DNA, it methylates nearby GATC-motifs, which can be detected with high sensitivity and specificity through DNA adenine methylation identification (DamID).
+
+This site provides interactive versions of **Supplementary Table 1** (plasmids) and **Supplementary Table 2** (transgenic lines) accompanying *"Targeted DamID-seq for versatile cell-type specific chromatin profiling"*, together with downloadable annotated sequence maps.
+
+## Interactive tables
+
+- **[Plasmids (Supplementary Table 1)](plasmids.html)**: Search and filter constructs by application, species, delivery method, expression control, or contributing laboratory. Click any linked plasmid name to download its annotated sequence map.
+- **[Transgenic lines (Supplementary Table 2)](transgenics.html)**: Search and filter transgenic *D. melanogaster*, *M. musculus*, and *C. elegans* lines by genotype, insert, insertion site, expression control, or laboratory. Insert names are linked to Table S1, with direct donor-map downloads beside each insert.
+
+## Downloads
+
+- [Supplementary Table 1 — Plasmids (.xlsx)](supplementary-data/plasmids.xlsx){download=""}
+- [Supplementary Table 2 — Transgenic lines (.xlsx)](supplementary-data/transgenics.xlsx){download=""}
+- [Complete plasmid sequence archive (.zip)](supplementary-data/sequence_maps.zip){download=""}
+
+Sequence maps are provided in `.dna` (SnapGene), `.gb` (GenBank), and `.xdna` (Serial Cloner) formats, which can be opened with [SnapGene Viewer](https://www.snapgene.com/snapgene-viewer){target="_blank" rel="noopener noreferrer"}, [Benchling](https://www.benchling.com/){target="_blank" rel="noopener noreferrer"}, or [ApE](https://jorgensen.biology.utah.edu/wayned/ape/){target="_blank" rel="noopener noreferrer"}.
+
+## Resource availability and citation
+
+**Accompanying manuscript**:
+
+> Johnson, J.C.\*, Storer, F.E.T.\*, Dubal, D.\*, Ray, A.\*, Dhawanjewar, A.\*, Newland, J.W.\*, Bailey, D.M.D., Petridi, S., Hynes-Allen, A., Coenen, S.N., Sun, D., Wit, N., Wee, C., Matus, D.Q., Sato, Y., Rawlins, E.L., Staels, W., Barkoulas, M., Kitazawa, T., Spéder, P., Kaji, K., Landgraf, M., Marshall, O.J.§, Southall, T.D.§, and van den Ameele, J.§ *Targeted DamID-seq for versatile cell-type specific chromatin profiling*.
+
+<small>\*Contributed equally; §Corresponding authors.</small>
+
+**Corresponding authors**:
+[Jelle van den Ameele](mailto:jv361@cam.ac.uk), [Tony D. Southall](mailto:t.southall@imperial.ac.uk), [Owen J. Marshall](mailto:owen.marshall@utas.edu.au)
+
+To report a discrepancy, update a repository accession, or contribute additional TaDa-seq reagents, please [open an issue on GitHub](https://github.com/JvdAlab/TaDaSeq-Reagents/issues){target="_blank" rel="noopener noreferrer"}.

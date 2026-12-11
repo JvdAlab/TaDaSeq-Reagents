@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-GB" xml:lang="en-GB"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.19">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Transgenic lines – TaDa-seq Reagent Toolbox</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-b626d73c4c936ccc3cb08be7d45d1df6.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-70bad279c9e9f10f6628b0f0f7a7730d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-0d22f7b135e2ca84a35eeff6bcfb91be.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-70bad279c9e9f10f6628b0f0f7a7730d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<script src="site_libs/core-js-2.5.3/shim.min.js"></script>
+<script src="site_libs/react-18.2.0/react.min.js"></script>
+<script src="site_libs/react-18.2.0/react-dom.min.js"></script>
+<script src="site_libs/reactwidget-2.0.0/react-tools.js"></script>
+<link href="site_libs/htmltools-fill-0.5.9/fill.css" rel="stylesheet">
+<script src="site_libs/htmlwidgets-1.6.4/htmlwidgets.js"></script>
+<link href="site_libs/reactable-0.4.5/reactable.css" rel="stylesheet">
+<script src="site_libs/reactable-binding-0.4.5/reactable.js"></script>
+
+
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+
+<body class="nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        window.scrollTo(0, 1);
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="./index.html">
+    <span class="navbar-title">TaDa-seq Reagent Toolbox</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="./index.html"> 
+<span class="menu-text">Overview</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./plasmids.html"> 
+<span class="menu-text">Plasmids</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link active" href="./transgenics.html" aria-current="page"> 
+<span class="menu-text">Transgenics</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/JvdAlab/TaDaSeq-Reagents"> <i class="bi bi-github" role="img" aria-label="GitHub repository">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-full page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    
+<!-- main -->
+<main class="content column-page" id="quarto-document-content">
+
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Transgenic lines</h1>
+<p class="subtitle lead">Supplementary Table 2 · Genotypes, inserts, genomic insertion sites, and donor construct maps</p>
+</div>
+
+
+
+<div class="quarto-title-meta column-page">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>Search or filter by <strong>Genotype</strong>, <strong>Insert</strong>, <strong>Application</strong>, <strong>Species</strong>, <strong>Genomic insertion site</strong> (e.g.&nbsp;<code>attP2</code>, <code>attP40</code>, <code>VK00022</code>, <code>Rosa26</code>), <strong>Expression control</strong>, or <strong>Source (lab)</strong>. <strong>Insert</strong> names link directly to the corresponding construct in <a href="plasmids.html">Supplementary Table 1 (Plasmids)</a>, and the download icon beside each insert downloads its donor sequence map. Transgenic <em>Drosophila</em> strains have been deposited with the <strong>Vienna Drosophila Resource Centre (VDRC)</strong>; mouse and <em>C. elegans</em> lines are available upon request from the indicated laboratory.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div class="catalogue-toolbar">
+<div class="catalogue-actions">
+<a href="supplementary-data/sequence_maps.zip" download="" class="catalogue-btn">
+<i class="bi bi-file-earmark-zip" aria-hidden="true"></i>
+All sequence maps (.zip)
+</a>
+<a href="supplementary-data/transgenics.xlsx" download="" class="catalogue-btn">
+<i class="bi bi-file-earmark-spreadsheet" aria-hidden="true"></i>
+Download Table S2 (.xlsx)
+</a>
+</div>
+</div>
+</div>
+</div>
+<div class="cell">
+<div id="tbl-transgenics" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-transgenics-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;1: Targeted DamID-seq transgenic lines, inserts, genomic insertion sites, expression control systems, and donor construct maps.
+</figcaption>
+<div aria-describedby="tbl-transgenics-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<div class="reactable html-widget html-fill-item" id="transgenics-table" style="width:auto;height:auto;"></div>
+<script type="application/json" data-for="transgenics-table">{"x":{"tag":{"name":"Reactable","attribs":{"data":{"Genotype":["w1118;+;pUAST-attB-mCherry-i4Dam/(TM6B)","w1118;pUAST-attB-mRFP-VHHGFP4-Dam/(CyO,Act-GFP);+","w1118;+;pUAST-attB-mRFP-VHHGFP4-Dam/(TM6B)","w1118;pWalium20-LexAop-mRFP-VHHGFP4-Dam/(CyO,Act-GFP);+","w1118;+;pWalium20-LexAop-mRFP-VHHGFP4-Dam/(TM6B)","w1118;+;pUAST-attB-GFP-Dam-RNAP2Ser5Ph/(TM6B)","w1118;+;pUAST-attB-mCherry-2E12LI-i4Dam/(TM6B)","w1118;+;pUAST-attB-GFP-Dam","w1118;+;pUAST-attB-GFP-Dam-Brm","w1118;+;pUAST-attB-GFP-Dam-HistoneH1","w1118;+;pUAST-attB-GFP-Dam-LaminB","w1118;+;pUAST-attB-GFP-Dam-MRG15","w1118;+;pUAST-attB-GFP-Dam-Pc","w1118;+;pUAST-attB-GFP-Dam-Su(var)3-9","w1118;+;pUAST-attB-GFP-Dam-Polr2F","w1118;+;pUAST-attB-mCherry-Dam-vhhGFP","w1118;+;pUAST-attB-GFP-Dam-Taf3_PHDfinger-Taf3_PHDfinger-traNLS","w1118;+;pUAST-attB-GFP-Dam-CBX7_chromodomain-CBX7_chromodomain-traNLS/(TM6B)","w1118;+;pUAST-attB-GFP-Dam-dPc_chromodomain-dPc_chromodomain-traNLS/(TM6B)","w1118;+;pUAST-attB-GFP-Dam-HP1a_chromodomain-HP1a_chromodomain-traNLS/(TM6B)","w1118;+;pUAST-attB-GFP-Dam-DNMT3A_PWWP-DNMT3A_PWWP-traNLS/(TM6B)","w- ; + ; p5UAS-GFP-DAM-Myc-2G4S-TAF3-TaDaG2 (attP2) / [TM6b, Sb, DGY]","w- ; + ;  p5UAS-GFP-DAM-Myc-2G4S-TAF3-2G4S-TAF3-TaDaG2  (attP2) / [TM6b, Sb, DGY]","w- ; p5UAS-GFP-DAM-Myc-2G4S-TAF3-2G4S-TAF3-TaDaG2  (VK00022) / [CyO, DGY]","w- ; + ; p5UAS-GFP-Stp-DAM-Myc-2G4S-Nls-Nls-2G4S-19E5-TaDaG2  (attP2) / [TM6b, Sb, DGY]","w- ; + ;  p5UAS-GFP-Stp-19E5-2G4S-Nls-Nls-2G4S-DAM-TaDaG2 (attP2) / [TM6b, Sb, DGY]","w- ; + ;  p5UAS-GFP-Stp-DAM-Myc-Nls-Nls-Cbx1-Cbx1-TaDaG2 (attP2) / [TM6b, Sb, DGY]","w- ;  p5UAS-GFP-Stp-DAM-Myc-Nls-Nls-Cbx1-Cbx1-TaDaG2 (VK00022) / [CyO, DGY]","w- ; + ;  p5UAS-GFP-Stp-DAM-Myc-2G4S-Nls-2G4S-STH1-2G4S-Nls-2G4S-STH1-TaDaG2 (attP2) / [TM6b, Sb, DGY]","w- ; + ;  p5UAS-GFP-Stp-DAM-Myc-2G4S-Nls-2G4S-STH1W1338Q-2G4S-STH1W1338Q-TaDaG2 (attP2) / [TM6b, Sb, DGY] ( higher spec. due to mutation)","w- ; p5UAS-GFP-Stp-DAM-Myc-2G4S-Nls-2G4S-STH1W1338Q-2G4S-STH1W1338Q-TaDaG2 (VK00022) / [CyO, DGY] ( higher spec. due to mutation)","w- ; + ;  p5UAS-GFP-Stp-DAM-Myc-2G4S-Nls-2G4S-CBX7-2G4S-CBX7-TaDaG2 (attP2) / [TM6b, Sb, DGY]","w- ; p5UAS-GFP-Stp-DAM-Myc-2G4S-Nls-2G4S-CBX7-2G4S-CBX7-TaDaG2 (VK00022) / [CyO, DGY]","w; ; pDESThaw SV40-10xQUAS-Dam","w; ; pDESThaw SV40-10xQUAS-Dam Pol ll","w; ; pDESThaw SV40-13xLexAOp-Dam","w; ; pDESThaw SV40-13xLexAOp-Dam Pol II","Rsoa: +/CAG-floxedGFP-mOrangeHygbCatDam","Rsoa: +/CAG-floxedGFP-mOrangeHygDam","bmd244[loxN,lin-29p::mKate2-STOP-STOP-VHH4GFP::DAMc1] I","icbSi226[pDK175(wrt-2p::wcherry::egl-13NLS:vhhGFP4:linker:Dam-myc + cb-unc-119)] II; unc-119(ed3) III","icbSi22[pDK9[pwrt-2::cherry::DAM::RPB-6::unc-54 3'UTR+cb-unc-119]]II; unc-119(ed3) III","icbSi10[pDK8(wrt-2p::wormCherry::NLS-GFP:dam::unc-54 3'UTR+ cb-unc-119)] II; unc-119(ed3) III","icbSi263[pMFM8 [srf-3i1::pes-10::wcherry::NLS::GFP::Dam-myc::unc-54 3UTR +cb-unc-119] II;119(ed3) III","icbSi5[pDK4(wrt-2p::wormCherry::lin-22:dam::unc-54 3'UTR+ cb-unc-119)] II; unc-119(ed3) III","icbSi164[pMFM10 (srf-3i1::pes-10::wcherry::hda-1::Dam-myc::unc-54 3UTR +cb-unc-119]II; unc-119(ed3) III line 1"],"Insert":["pUAST-attB-mCherry-i4Dam","pUAST-attB-mRFP-VHHGFP4-Dam","pUAST-attB-mRFP-VHHGFP4-Dam","pWalium20-LexAop-mRFP-VHHGFP4-Dam","pWalium20-LexAop-mRFP-VHHGFP4-Dam","pUAST-attB-mCherry-RNAP2Ser5ph-i4Dam","pUAST-attB-mCherry-2E12LI-i4Dam","UAS-TaDaG2-Dam","UAS-TaDaG2-Brm","UAS-TaDaG2-HistoneH1","UAS-TaDaG2-LaminB1","UAS-TaDaG2-MRG15","UAS-TaDaG2-Pc","UAS-TaDaG2-Su(var)3-9","UAS-TaDaG2-Polr2F","UAS-TaDaM-nanoDam","UAS-TaDaG2-Taf3-eCR","UAS-TaDaG2-CBX7-eCR","UAS-TaDaG2-dPc-eCR","UAS-TaDaG2-HP1a-eCR","UAS-TaDaG2-DNMT3A-eCR","pUAST-attB-GFP-Dam-TAF3phd","pUAST-attB-GFP-Dam-2xTAF3phd","pUAST-attB-GFP-Dam-2xTAF3phd","pUAST-attB-GFP-Dam-19E5","pUAST-attB-GFP-19E5-Dam","pUAST-attB-GFP-Dam-2xCBX1cd","pUAST-attB-GFP-Dam-2xCBX1cd","pUAST-attB-GFP-Dam-2xSTH1brd","pUAST-attB-GFP-Dam-2xSTH1brdWQ","pUAST-attB-GFP-Dam-2xSTH1brdWQ","pUAST-attB-GFP-Dam-2xCBX7cd","pUAST-attB-GFP-Dam-2xCBX7cd","pDESTsvaw-QUAS-LT3-Dam","pDESTsvaw-QUAS-LT3-Dam PolII","pDESTsvaw-LexAOp-LT3-Dam","pDESTsvaw-LexAOp-LT3-Dam PolII","Rosa26-ibCatDam","Rosa26-iDam",null,null,null,null,null,null,null],"Application":["Control Dam / Accessibility","NanoDam","NanoDam","NanoDam","NanoDam","Gene expression","Histone mark TaDa (H3K27me3)","Control Dam / Accessibility","Chromatin state (SWI/SNF)","Chromatin state (general compaction)","Chromatin state (Nuclear lamina association)","Histone mark TaDa (H3K36me3)","Chromatin state (H3K27me3 reader)","Chromatin state (Heterochromatin / H3K9me3)","Gene expression","NanoDam","Histone mark TaDa (H3K4me3)","Histone mark TaDa (H3K27me3)","Histone mark TaDa (H3K27me3)","Histone mark TaDa (H3K9me3)","Histone mark TaDa (H3K36me3)","Histone mark TaDa (H3K4me3)","Histone mark TaDa (H3K4me3)","Histone mark TaDa (H3K4me3)","Histone mark TaDa (H3K9ac)","Histone mark TaDa (H3K9ac)","Histone mark TaDa (H3K9me)","Histone mark TaDa (H3K9me)","Histone mark TaDa (H3K14ac?)","Histone mark TaDa (H3K14ac?)","Histone mark TaDa (H3K14ac?)","Histone mark TaDa (H3K27me3)","Histone mark TaDa (H3K27me3)","Control Dam / Accessibility","Gene expression","Control Dam / Accessibility","Gene expression","bCatenin DamID","TaDa control","NanoDam","NanoDam","Gene expression","Control Dam / Accessibility","Control Dam / Accessibility","Transcription factor TaDa","Chromatin factor TaDa"],"Species":["Drosophila melanogaster (fly)","Drosophila melanogaster (fly)","Drosophila melanogaster (fly)","Drosophila melanogaster (fly)","Drosophila melanogaster (fly)","Drosophila melanogaster (fly)","Drosophila melanogaster (fly)","Drosophila melanogaster (fly)","Drosophila melanogaster (fly)","Drosophila melanogaster (fly)","Drosophila melanogaster (fly)","Drosophila melanogaster (fly)","Drosophila melanogaster (fly)","Drosophila melanogaster (fly)","Drosophila melanogaster (fly)","Drosophila melanogaster (fly)","Drosophila melanogaster (fly)","Drosophila melanogaster (fly)","Drosophila melanogaster (fly)","Drosophila melanogaster (fly)","Drosophila melanogaster (fly)","Drosophila melanogaster (fly)","Drosophila melanogaster (fly)","Drosophila melanogaster (fly)","Drosophila melanogaster (fly)","Drosophila melanogaster (fly)","Drosophila melanogaster (fly)","Drosophila melanogaster (fly)","Drosophila melanogaster (fly)","Drosophila melanogaster (fly)","Drosophila melanogaster (fly)","Drosophila melanogaster (fly)","Drosophila melanogaster (fly)","Drosophila melanogaster (fly)","Drosophila melanogaster (fly)","Drosophila melanogaster (fly)","Drosophila melanogaster (fly)","Mus musculus (mouse)","Mus musculus (mouse)","Caenorhabditis elegans (nematode)","Caenorhabditis elegans (nematode)","Caenorhabditis elegans (nematode)","Caenorhabditis elegans (nematode)","Caenorhabditis elegans (nematode)","Caenorhabditis elegans (nematode)","Caenorhabditis elegans (nematode)"],"Genomic insertion site":["attP2 (III)","attP40 (II)","attP2 (III)","attP40 (II)","attP2 (III)","attP2 (III)","attP2 (III)","attP2 (III)","attP2 (III)","attP2 (III)","attP2 (III)","attP2 (III)","attP2 (III)","attP2 (III)","attP2 (III)","attP2 (III)","attP2 (III)","attP2 (III)","attP2 (III)","attP2 (III)","attP2 (III)","attP2 (III)","attP2 (III)","VK00022 (II)","attP2 (III)","attP2 (III)","attP2 (III)","VK00022 (II)","attP2 (III)","attP2 (III)","VK00022 (II)","attP2 (III)","VK00022 (II)","attP2 (III)","attP2 (III)","attP2 (III)","attP2 (III)","Rosa26 locus targeting","Rosa26 locus targeting","Single-copy insertion","Single-copy insertion","Single-copy insertion","Single-copy insertion","Single-copy insertion","Single-copy insertion","Single-copy insertion"],"Expression control":["GAL4–UAS","GAL4–UAS","GAL4–UAS","LexA–LexAop","LexA–LexAop","GAL4–UAS","GAL4–UAS","GAL4–UAS","GAL4–UAS","GAL4–UAS","GAL4–UAS","GAL4–UAS","GAL4–UAS","GAL4–UAS","GAL4–UAS","GAL4–UAS","GAL4–UAS","GAL4–UAS","GAL4–UAS","GAL4–UAS","GAL4–UAS","GAL4–UAS","GAL4–UAS","GAL4–UAS","GAL4–UAS","GAL4–UAS","GAL4–UAS","GAL4–UAS","GAL4–UAS","GAL4–UAS","GAL4–UAS","GAL4–UAS","GAL4–UAS","QF2–QUAS","QF2–QUAS","LexA–LexAop","LexA–LexAop","Cre–Lox","Cre–Lox","Constitutive","Constitutive","Constitutive","Constitutive","Constitutive","Constitutive","Constitutive"],"References":["i4Dam as in (Wit et al., 2025; PMID: 41087863)","i4Dam as in (Wit et al., 2025; PMID: 41087863); VHHGFP4-Dam as in (Tang et al., 2022; PMID: 35483359)","i4Dam as in (Wit et al., 2025; PMID: 41087863); VHHGFP4-Dam as in (Tang et al., 2022; PMID: 35483359)","i4Dam as in (Wit et al., 2025; PMID: 41087863); VHHGFP4-Dam as in (Tang et al., 2022; PMID: 35483359)","i4Dam as in (Wit et al., 2025; PMID: 41087863); VHHGFP4-Dam as in (Tang et al., 2022; PMID: 35483359)","44B12m23 as in (Ohishi et al., 2022; PMID: 36539402)","2E12LI as in (Tjalsma et al., 2021; PMID 33605056); i4Dam as in (Wit et al., 2025; PMID: 41087863)","Delandre et al., 2022; biorXiv: https://doi.org/10.1101/2022.10.30.514435","Delandre et al., 2022; biorXiv: https://doi.org/10.1101/2022.10.30.514435","Delandre et al., 2022; biorXiv: https://doi.org/10.1101/2022.10.30.514435","Delandre et al., 2022; biorXiv: https://doi.org/10.1101/2022.10.30.514435","Delandre et al., 2022; biorXiv: https://doi.org/10.1101/2022.10.30.514435","Delandre et al., 2022; biorXiv: https://doi.org/10.1101/2022.10.30.514435","Delandre et al., 2022; biorXiv: https://doi.org/10.1101/2022.10.30.514435","Delandre et al., 2022; biorXiv: https://doi.org/10.1101/2022.10.30.514435","Delandre et al., 2022; biorXiv: https://doi.org/10.1101/2020.04.17.045948","Delandre et al., 2022; biorXiv: https://doi.org/10.1101/2022.10.30.514435","Unpublished","Unpublished","Delandre et al., 2022; biorXiv: https://doi.org/10.1101/2022.10.30.514435","Unpublished","TAF3-PHD as in (Kungulobski et al., 2016; PMID 27006701)","TAF3-PHD as in (Kungulobski et al., 2016; PMID 27006701)","TAF3-PHD as in (Kungulobski et al., 2016; PMID 27006701)","19E5 as in (Sato et al., 2013; PMID 23942372)","19E5 as in (Sato et al., 2013; PMID 23942372)","Cbx1 chromodomain as in (Kungulovski et al., 2014; PMID: 25301795)","Cbx1 chromodomain as in (Kungulovski et al., 2014; PMID: 25301795)","yeast STH1 bromodomain AA1248-1359 as in (Chen et al., 2020; PMID: 31711754)","yeast STH1 bromodomain AA1248-1359 W1338Q mutation as in (Blus et al., 2019; PMID: 31327661)","yeast STH1 bromodomain AA1248-1359 W1338Q mutation as in (Blus et al., 2019; PMID: 31327661)","Cbx7 chromodomain as in (Kungulovski et al., 2014; PMID: 25301795)","Cbx7 chromodomain as in (Kungulovski et al., 2014; PMID: 25301795)","Gualtieri et al, 2026; PMID: 42412938","Gualtieri et al, 2026; PMID: 42412938","Unpublished; This paper","Unpublished; This paper","Unpublished; This paper","Unpublished; This paper","Yee et al., 2023; bioRxiv 2023.05.31.543105","Yee et al., 2023; bioRxiv https://doi.org/10.1101/2023.05.31.543105","Katsanos et al., 2021; PMID: 34397094","Katsanos et al., 2021; PMID: 34397094","Ferrando-Marco et al. bioRxiv https://doi.org/10.64898/2026.02.23.707389","Katsanos and Barkoulas, 2022; PMID: 35119932","Ferrando-Marco et al. bioRxiv https://doi.org/10.64898/2026.02.23.707389"],"Source (lab)":["Jelle van den Ameele","Jelle van den Ameele","Jelle van den Ameele","Jelle van den Ameele","Jelle van den Ameele","Jelle van den Ameele","Jelle van den Ameele","Owen Marshall","Owen Marshall","Owen Marshall","Owen Marshall","Owen Marshall","Owen Marshall","Owen Marshall","Owen Marshall","Owen Marshall","Owen Marshall","Owen Marshall","Owen Marshall","Owen Marshall","Owen Marshall","Matthias Landgraf","Matthias Landgraf","Matthias Landgraf","Matthias Landgraf","Matthias Landgraf","Matthias Landgraf","Matthias Landgraf","Matthias Landgraf","Matthias Landgraf","Matthias Landgraf","Matthias Landgraf","Matthias Landgraf","Pauline Spéder","Pauline Spéder","Pauline Spéder","Pauline Spéder","Keisuke Kaji","Keisuke Kaji","David Matus","Michalis Barkoulas","Michalis Barkoulas","Michalis Barkoulas","Michalis Barkoulas","Michalis Barkoulas","Michalis Barkoulas"],"Availability":["Deposit reference pending","Deposit reference pending","Deposit reference pending","Deposit reference pending","Deposit reference pending","Deposit reference pending","Deposit reference pending","Deposit reference pending","Deposit reference pending","Deposit reference pending","Deposit reference pending","Deposit reference pending","Deposit reference pending","Deposit reference pending","Deposit reference pending","Deposit reference pending","Deposit reference pending","Deposit reference pending","Deposit reference pending","Deposit reference pending","Deposit reference pending","Deposit reference pending","Deposit reference pending","Deposit reference pending","Deposit reference pending","Deposit reference pending","Deposit reference pending","Deposit reference pending","Deposit reference pending","Deposit reference pending","Deposit reference pending","Deposit reference pending","Deposit reference pending","Deposit reference pending","Deposit reference pending","Deposit reference pending","Deposit reference pending","Upon request (keisuke.kaji@ed.ac.uk)","Upon request (keisuke.kaji@ed.ac.uk)","Upon request (m.barkoulas@imperial.ac.uk)","Upon request (m.barkoulas@imperial.ac.uk)","Upon request (m.barkoulas@imperial.ac.uk)","Upon request (m.barkoulas@imperial.ac.uk)","Upon request (m.barkoulas@imperial.ac.uk)","Upon request (m.barkoulas@imperial.ac.uk)","Upon request (m.barkoulas@imperial.ac.uk)"]},"columns":[{"id":"Genotype","name":"Genotype","type":"character","cell":[{"name":"span","attribs":{"id":"transgenic-row-2","tabIndex":-1},"children":["w1118;+;pUAST-attB-mCherry-i4Dam/(TM6B)"]},{"name":"span","attribs":{"id":"transgenic-row-3","tabIndex":-1},"children":["w1118;pUAST-attB-mRFP-VHHGFP4-Dam/(CyO,Act-GFP);+"]},{"name":"span","attribs":{"id":"transgenic-row-4","tabIndex":-1},"children":["w1118;+;pUAST-attB-mRFP-VHHGFP4-Dam/(TM6B)"]},{"name":"span","attribs":{"id":"transgenic-row-5","tabIndex":-1},"children":["w1118;pWalium20-LexAop-mRFP-VHHGFP4-Dam/(CyO,Act-GFP);+"]},{"name":"span","attribs":{"id":"transgenic-row-6","tabIndex":-1},"children":["w1118;+;pWalium20-LexAop-mRFP-VHHGFP4-Dam/(TM6B)"]},{"name":"span","attribs":{"id":"transgenic-row-7","tabIndex":-1},"children":["w1118;+;pUAST-attB-GFP-Dam-RNAP2Ser5Ph/(TM6B)"]},{"name":"span","attribs":{"id":"transgenic-row-8","tabIndex":-1},"children":["w1118;+;pUAST-attB-mCherry-2E12LI-i4Dam/(TM6B)"]},{"name":"span","attribs":{"id":"transgenic-row-9","tabIndex":-1},"children":["w1118;+;pUAST-attB-GFP-Dam"]},{"name":"span","attribs":{"id":"transgenic-row-10","tabIndex":-1},"children":["w1118;+;pUAST-attB-GFP-Dam-Brm"]},{"name":"span","attribs":{"id":"transgenic-row-11","tabIndex":-1},"children":["w1118;+;pUAST-attB-GFP-Dam-HistoneH1"]},{"name":"span","attribs":{"id":"transgenic-row-12","tabIndex":-1},"children":["w1118;+;pUAST-attB-GFP-Dam-LaminB"]},{"name":"span","attribs":{"id":"transgenic-row-13","tabIndex":-1},"children":["w1118;+;pUAST-attB-GFP-Dam-MRG15"]},{"name":"span","attribs":{"id":"transgenic-row-14","tabIndex":-1},"children":["w1118;+;pUAST-attB-GFP-Dam-Pc"]},{"name":"span","attribs":{"id":"transgenic-row-15","tabIndex":-1},"children":["w1118;+;pUAST-attB-GFP-Dam-Su(var)3-9"]},{"name":"span","attribs":{"id":"transgenic-row-16","tabIndex":-1},"children":["w1118;+;pUAST-attB-GFP-Dam-Polr2F"]},{"name":"span","attribs":{"id":"transgenic-row-17","tabIndex":-1},"children":["w1118;+;pUAST-attB-mCherry-Dam-vhhGFP"]},{"name":"span","attribs":{"id":"transgenic-row-18","tabIndex":-1},"children":["w1118;+;pUAST-attB-GFP-Dam-Taf3_PHDfinger-Taf3_PHDfinger-traNLS"]},{"name":"span","attribs":{"id":"transgenic-row-19","tabIndex":-1},"children":["w1118;+;pUAST-attB-GFP-Dam-CBX7_chromodomain-CBX7_chromodomain-traNLS/(TM6B)"]},{"name":"span","attribs":{"id":"transgenic-row-20","tabIndex":-1},"children":["w1118;+;pUAST-attB-GFP-Dam-dPc_chromodomain-dPc_chromodomain-traNLS/(TM6B)"]},{"name":"span","attribs":{"id":"transgenic-row-21","tabIndex":-1},"children":["w1118;+;pUAST-attB-GFP-Dam-HP1a_chromodomain-HP1a_chromodomain-traNLS/(TM6B)"]},{"name":"span","attribs":{"id":"transgenic-row-22","tabIndex":-1},"children":["w1118;+;pUAST-attB-GFP-Dam-DNMT3A_PWWP-DNMT3A_PWWP-traNLS/(TM6B)"]},{"name":"span","attribs":{"id":"transgenic-row-23","tabIndex":-1},"children":["w- ; + ; p5UAS-GFP-DAM-Myc-2G4S-TAF3-TaDaG2 (attP2) / [TM6b, Sb, DGY]"]},{"name":"span","attribs":{"id":"transgenic-row-24","tabIndex":-1},"children":["w- ; + ;  p5UAS-GFP-DAM-Myc-2G4S-TAF3-2G4S-TAF3-TaDaG2  (attP2) / [TM6b, Sb, DGY]"]},{"name":"span","attribs":{"id":"transgenic-row-25","tabIndex":-1},"children":["w- ; p5UAS-GFP-DAM-Myc-2G4S-TAF3-2G4S-TAF3-TaDaG2  (VK00022) / [CyO, DGY]"]},{"name":"span","attribs":{"id":"transgenic-row-26","tabIndex":-1},"children":["w- ; + ; p5UAS-GFP-Stp-DAM-Myc-2G4S-Nls-Nls-2G4S-19E5-TaDaG2  (attP2) / [TM6b, Sb, DGY]"]},{"name":"span","attribs":{"id":"transgenic-row-27","tabIndex":-1},"children":["w- ; + ;  p5UAS-GFP-Stp-19E5-2G4S-Nls-Nls-2G4S-DAM-TaDaG2 (attP2) / [TM6b, Sb, DGY]"]},{"name":"span","attribs":{"id":"transgenic-row-28","tabIndex":-1},"children":["w- ; + ;  p5UAS-GFP-Stp-DAM-Myc-Nls-Nls-Cbx1-Cbx1-TaDaG2 (attP2) / [TM6b, Sb, DGY]"]},{"name":"span","attribs":{"id":"transgenic-row-29","tabIndex":-1},"children":["w- ;  p5UAS-GFP-Stp-DAM-Myc-Nls-Nls-Cbx1-Cbx1-TaDaG2 (VK00022) / [CyO, DGY]"]},{"name":"span","attribs":{"id":"transgenic-row-30","tabIndex":-1},"children":["w- ; + ;  p5UAS-GFP-Stp-DAM-Myc-2G4S-Nls-2G4S-STH1-2G4S-Nls-2G4S-STH1-TaDaG2 (attP2) / [TM6b, Sb, DGY]"]},{"name":"span","attribs":{"id":"transgenic-row-31","tabIndex":-1},"children":["w- ; + ;  p5UAS-GFP-Stp-DAM-Myc-2G4S-Nls-2G4S-STH1W1338Q-2G4S-STH1W1338Q-TaDaG2 (attP2) / [TM6b, Sb, DGY] ( higher spec. due to mutation)"]},{"name":"span","attribs":{"id":"transgenic-row-32","tabIndex":-1},"children":["w- ; p5UAS-GFP-Stp-DAM-Myc-2G4S-Nls-2G4S-STH1W1338Q-2G4S-STH1W1338Q-TaDaG2 (VK00022) / [CyO, DGY] ( higher spec. due to mutation)"]},{"name":"span","attribs":{"id":"transgenic-row-33","tabIndex":-1},"children":["w- ; + ;  p5UAS-GFP-Stp-DAM-Myc-2G4S-Nls-2G4S-CBX7-2G4S-CBX7-TaDaG2 (attP2) / [TM6b, Sb, DGY]"]},{"name":"span","attribs":{"id":"transgenic-row-34","tabIndex":-1},"children":["w- ; p5UAS-GFP-Stp-DAM-Myc-2G4S-Nls-2G4S-CBX7-2G4S-CBX7-TaDaG2 (VK00022) / [CyO, DGY]"]},{"name":"span","attribs":{"id":"transgenic-row-35","tabIndex":-1},"children":["w; ; pDESThaw SV40-10xQUAS-Dam"]},{"name":"span","attribs":{"id":"transgenic-row-36","tabIndex":-1},"children":["w; ; pDESThaw SV40-10xQUAS-Dam Pol ll"]},{"name":"span","attribs":{"id":"transgenic-row-37","tabIndex":-1},"children":["w; ; pDESThaw SV40-13xLexAOp-Dam"]},{"name":"span","attribs":{"id":"transgenic-row-38","tabIndex":-1},"children":["w; ; pDESThaw SV40-13xLexAOp-Dam Pol II"]},{"name":"span","attribs":{"id":"transgenic-row-39","tabIndex":-1},"children":["Rsoa: +/CAG-floxedGFP-mOrangeHygbCatDam"]},{"name":"span","attribs":{"id":"transgenic-row-40","tabIndex":-1},"children":["Rsoa: +/CAG-floxedGFP-mOrangeHygDam"]},{"name":"span","attribs":{"id":"transgenic-row-41","tabIndex":-1},"children":["bmd244[loxN,lin-29p::mKate2-STOP-STOP-VHH4GFP::DAMc1] I"]},{"name":"span","attribs":{"id":"transgenic-row-42","tabIndex":-1},"children":["icbSi226[pDK175(wrt-2p::wcherry::egl-13NLS:vhhGFP4:linker:Dam-myc + cb-unc-119)] II; unc-119(ed3) III"]},{"name":"span","attribs":{"id":"transgenic-row-43","tabIndex":-1},"children":["icbSi22[pDK9[pwrt-2::cherry::DAM::RPB-6::unc-54 3'UTR+cb-unc-119]]II; unc-119(ed3) III"]},{"name":"span","attribs":{"id":"transgenic-row-44","tabIndex":-1},"children":["icbSi10[pDK8(wrt-2p::wormCherry::NLS-GFP:dam::unc-54 3'UTR+ cb-unc-119)] II; unc-119(ed3) III"]},{"name":"span","attribs":{"id":"transgenic-row-45","tabIndex":-1},"children":["icbSi263[pMFM8 [srf-3i1::pes-10::wcherry::NLS::GFP::Dam-myc::unc-54 3UTR +cb-unc-119] II;119(ed3) III"]},{"name":"span","attribs":{"id":"transgenic-row-46","tabIndex":-1},"children":["icbSi5[pDK4(wrt-2p::wormCherry::lin-22:dam::unc-54 3'UTR+ cb-unc-119)] II; unc-119(ed3) III"]},{"name":"span","attribs":{"id":"transgenic-row-47","tabIndex":-1},"children":["icbSi164[pMFM10 (srf-3i1::pes-10::wcherry::hda-1::Dam-myc::unc-54 3UTR +cb-unc-119]II; unc-119(ed3) III line 1"]}],"minWidth":285,"sticky":"left"},{"id":"Insert","name":"Insert","type":"character","cell":[{"name":"span","attribs":{"className":"name-with-download"},"children":[{"name":"a","attribs":{"href":"plasmids.html#plasmid-puast-attb-mcherry-i4dam","title":"View in Plasmids (Table S1)","className":"insert-primary-link"},"children":["pUAST-attB-mCherry-i4Dam"]},{"name":"a","attribs":{"href":"sequence_maps/pUAST-attB-mCherry-i4Dam.dna","download":"","title":"Download donor sequence map: pUAST-attB-mCherry-i4Dam.dna","aria-label":"Download donor sequence map: pUAST-attB-mCherry-i4Dam.dna","className":"inline-dl-icon"},"children":[{"name":"i","attribs":{"aria-hidden":"true","className":"bi bi-download"},"children":[]}]}]},{"name":"span","attribs":{"className":"name-with-download"},"children":[{"name":"a","attribs":{"href":"plasmids.html#plasmid-puast-attb-mrfp-vhhgfp4-dam","title":"View in Plasmids (Table S1)","className":"insert-primary-link"},"children":["pUAST-attB-mRFP-VHHGFP4-Dam"]},{"name":"a","attribs":{"href":"sequence_maps/pUAST-attB-mRFP-VHHGFP4-Dam.dna","download":"","title":"Download donor sequence map: pUAST-attB-mRFP-VHHGFP4-Dam.dna","aria-label":"Download donor sequence map: pUAST-attB-mRFP-VHHGFP4-Dam.dna","className":"inline-dl-icon"},"children":[{"name":"i","attribs":{"aria-hidden":"true","className":"bi bi-download"},"children":[]}]}]},{"name":"span","attribs":{"className":"name-with-download"},"children":[{"name":"a","attribs":{"href":"plasmids.html#plasmid-puast-attb-mrfp-vhhgfp4-dam","title":"View in Plasmids (Table S1)","className":"insert-primary-link"},"children":["pUAST-attB-mRFP-VHHGFP4-Dam"]},{"name":"a","attribs":{"href":"sequence_maps/pUAST-attB-mRFP-VHHGFP4-Dam.dna","download":"","title":"Download donor sequence map: pUAST-attB-mRFP-VHHGFP4-Dam.dna","aria-label":"Download donor sequence map: pUAST-attB-mRFP-VHHGFP4-Dam.dna","className":"inline-dl-icon"},"children":[{"name":"i","attribs":{"aria-hidden":"true","className":"bi bi-download"},"children":[]}]}]},{"name":"span","attribs":{"className":"name-with-download"},"children":[{"name":"span","attribs":{"className":"insert-primary-name"},"children":["pWalium20-LexAop-mRFP-VHHGFP4-Dam"]}]},{"name":"span","attribs":{"className":"name-with-download"},"children":[{"name":"span","attribs":{"className":"insert-primary-name"},"children":["pWalium20-LexAop-mRFP-VHHGFP4-Dam"]}]},{"name":"span","attribs":{"className":"name-with-download"},"children":[{"name":"a","attribs":{"href":"plasmids.html#plasmid-puast-attb-mcherry-rnap2ser5ph-i4dam","title":"View in Plasmids (Table S1)","className":"insert-primary-link"},"children":["pUAST-attB-mCherry-RNAP2Ser5ph-i4Dam"]},{"name":"a","attribs":{"href":"sequence_maps/pUAST-mCherry-RNAP2Ser5ph-i4Dam.dna","download":"","title":"Download donor sequence map: pUAST-mCherry-RNAP2Ser5ph-i4Dam.dna","aria-label":"Download donor sequence map: pUAST-mCherry-RNAP2Ser5ph-i4Dam.dna","className":"inline-dl-icon"},"children":[{"name":"i","attribs":{"aria-hidden":"true","className":"bi bi-download"},"children":[]}]}]},{"name":"span","attribs":{"className":"name-with-download"},"children":[{"name":"a","attribs":{"href":"plasmids.html#plasmid-puast-attb-mcherry-2e12li-i4dam","title":"View in Plasmids (Table S1)","className":"insert-primary-link"},"children":["pUAST-attB-mCherry-2E12LI-i4Dam"]},{"name":"a","attribs":{"href":"sequence_maps/pUAST-mCherry-2E12LI-i4Dam.dna","download":"","title":"Download donor sequence map: pUAST-mCherry-2E12LI-i4Dam.dna","aria-label":"Download donor sequence map: pUAST-mCherry-2E12LI-i4Dam.dna","className":"inline-dl-icon"},"children":[{"name":"i","attribs":{"aria-hidden":"true","className":"bi bi-download"},"children":[]}]}]},{"name":"span","attribs":{"className":"name-with-download"},"children":[{"name":"a","attribs":{"href":"plasmids.html#plasmid-uas-tadag2-dam","title":"View in Plasmids (Table S1)","className":"insert-primary-link"},"children":["UAS-TaDaG2-Dam"]},{"name":"a","attribs":{"href":"sequence_maps/pUAS-TaDaG2-Dam.gb","download":"","title":"Download donor sequence map: pUAS-TaDaG2-Dam.gb","aria-label":"Download donor sequence map: pUAS-TaDaG2-Dam.gb","className":"inline-dl-icon"},"children":[{"name":"i","attribs":{"aria-hidden":"true","className":"bi bi-download"},"children":[]}]}]},{"name":"span","attribs":{"className":"name-with-download"},"children":[{"name":"a","attribs":{"href":"plasmids.html#plasmid-uas-tadag2-brm","title":"View in Plasmids (Table S1)","className":"insert-primary-link"},"children":["UAS-TaDaG2-Brm"]},{"name":"a","attribs":{"href":"sequence_maps/UAS-TaDaG2-Brm.dna","download":"","title":"Download donor sequence map: UAS-TaDaG2-Brm.dna","aria-label":"Download donor sequence map: UAS-TaDaG2-Brm.dna","className":"inline-dl-icon"},"children":[{"name":"i","attribs":{"aria-hidden":"true","className":"bi bi-download"},"children":[]}]}]},{"name":"span","attribs":{"className":"name-with-download"},"children":[{"name":"a","attribs":{"href":"plasmids.html#plasmid-uas-tadag2-h1","title":"View plasmid entry: UAS-TaDaG2-H1","className":"insert-primary-link"},"children":["UAS-TaDaG2-HistoneH1"]},{"name":"a","attribs":{"href":"sequence_maps/UAS-TaDaG2-H1.dna","download":"","title":"Download donor sequence map: UAS-TaDaG2-H1.dna","aria-label":"Download donor sequence map: UAS-TaDaG2-H1.dna","className":"inline-dl-icon"},"children":[{"name":"i","attribs":{"aria-hidden":"true","className":"bi bi-download"},"children":[]}]}]},{"name":"span","attribs":{"className":"name-with-download"},"children":[{"name":"a","attribs":{"href":"plasmids.html#plasmid-uas-tadag2-laminb1","title":"View in Plasmids (Table S1)","className":"insert-primary-link"},"children":["UAS-TaDaG2-LaminB1"]},{"name":"a","attribs":{"href":"sequence_maps/UAS-TaDaG2-LaminB1.dna","download":"","title":"Download donor sequence map: UAS-TaDaG2-LaminB1.dna","aria-label":"Download donor sequence map: UAS-TaDaG2-LaminB1.dna","className":"inline-dl-icon"},"children":[{"name":"i","attribs":{"aria-hidden":"true","className":"bi bi-download"},"children":[]}]}]},{"name":"span","attribs":{"className":"name-with-download"},"children":[{"name":"a","attribs":{"href":"plasmids.html#plasmid-uas-tadag2-mrg15","title":"View in Plasmids (Table S1)","className":"insert-primary-link"},"children":["UAS-TaDaG2-MRG15"]},{"name":"a","attribs":{"href":"sequence_maps/UAS-TaDaG2-MRG15.dna","download":"","title":"Download donor sequence map: UAS-TaDaG2-MRG15.dna","aria-label":"Download donor sequence map: UAS-TaDaG2-MRG15.dna","className":"inline-dl-icon"},"children":[{"name":"i","attribs":{"aria-hidden":"true","className":"bi bi-download"},"children":[]}]}]},{"name":"span","attribs":{"className":"name-with-download"},"children":[{"name":"a","attribs":{"href":"plasmids.html#plasmid-uas-tadag2-pc","title":"View in Plasmids (Table S1)","className":"insert-primary-link"},"children":["UAS-TaDaG2-Pc"]},{"name":"a","attribs":{"href":"sequence_maps/UAS-TaDaG2-Pc.dna","download":"","title":"Download donor sequence map: UAS-TaDaG2-Pc.dna","aria-label":"Download donor sequence map: UAS-TaDaG2-Pc.dna","className":"inline-dl-icon"},"children":[{"name":"i","attribs":{"aria-hidden":"true","className":"bi bi-download"},"children":[]}]}]},{"name":"span","attribs":{"className":"name-with-download"},"children":[{"name":"a","attribs":{"href":"plasmids.html#plasmid-uas-tadag2-su-var-3-9","title":"View in Plasmids (Table S1)","className":"insert-primary-link"},"children":["UAS-TaDaG2-Su(var)3-9"]},{"name":"a","attribs":{"href":"sequence_maps/UAS-TaDaG2-Su%28var%293-9.dna","download":"","title":"Download donor sequence map: UAS-TaDaG2-Su(var)3-9.dna","aria-label":"Download donor sequence map: UAS-TaDaG2-Su(var)3-9.dna","className":"inline-dl-icon"},"children":[{"name":"i","attribs":{"aria-hidden":"true","className":"bi bi-download"},"children":[]}]}]},{"name":"span","attribs":{"className":"name-with-download"},"children":[{"name":"a","attribs":{"href":"plasmids.html#plasmid-uas-tadag2-polr2f","title":"View in Plasmids (Table S1)","className":"insert-primary-link"},"children":["UAS-TaDaG2-Polr2F"]},{"name":"a","attribs":{"href":"sequence_maps/UAS-TaDaG2-Polr2F.dna","download":"","title":"Download donor sequence map: UAS-TaDaG2-Polr2F.dna","aria-label":"Download donor sequence map: UAS-TaDaG2-Polr2F.dna","className":"inline-dl-icon"},"children":[{"name":"i","attribs":{"aria-hidden":"true","className":"bi bi-download"},"children":[]}]}]},{"name":"span","attribs":{"className":"name-with-download"},"children":[{"name":"a","attribs":{"href":"plasmids.html#plasmid-uas-tadam-nanodam","title":"View in Plasmids (Table S1)","className":"insert-primary-link"},"children":["UAS-TaDaM-nanoDam"]},{"name":"a","attribs":{"href":"sequence_maps/UAS-TaDaM-nanoDam.dna","download":"","title":"Download donor sequence map: UAS-TaDaM-nanoDam.dna","aria-label":"Download donor sequence map: UAS-TaDaM-nanoDam.dna","className":"inline-dl-icon"},"children":[{"name":"i","attribs":{"aria-hidden":"true","className":"bi bi-download"},"children":[]}]}]},{"name":"span","attribs":{"className":"name-with-download"},"children":[{"name":"a","attribs":{"href":"plasmids.html#plasmid-uas-tadag2-taf3-ecr","title":"View in Plasmids (Table S1)","className":"insert-primary-link"},"children":["UAS-TaDaG2-Taf3-eCR"]},{"name":"a","attribs":{"href":"sequence_maps/UAS-TaDaG2-Taf3-eCR.dna","download":"","title":"Download donor sequence map: UAS-TaDaG2-Taf3-eCR.dna","aria-label":"Download donor sequence map: UAS-TaDaG2-Taf3-eCR.dna","className":"inline-dl-icon"},"children":[{"name":"i","attribs":{"aria-hidden":"true","className":"bi bi-download"},"children":[]}]}]},{"name":"span","attribs":{"className":"name-with-download"},"children":[{"name":"a","attribs":{"href":"plasmids.html#plasmid-uas-tadag2-cbx7-ecr","title":"View in Plasmids (Table S1)","className":"insert-primary-link"},"children":["UAS-TaDaG2-CBX7-eCR"]},{"name":"a","attribs":{"href":"sequence_maps/UAS-TaDaG2-CBX7-eCR.dna","download":"","title":"Download donor sequence map: UAS-TaDaG2-CBX7-eCR.dna","aria-label":"Download donor sequence map: UAS-TaDaG2-CBX7-eCR.dna","className":"inline-dl-icon"},"children":[{"name":"i","attribs":{"aria-hidden":"true","className":"bi bi-download"},"children":[]}]}]},{"name":"span","attribs":{"className":"name-with-download"},"children":[{"name":"a","attribs":{"href":"plasmids.html#plasmid-uas-tadag2-dpc-ecr","title":"View in Plasmids (Table S1)","className":"insert-primary-link"},"children":["UAS-TaDaG2-dPc-eCR"]},{"name":"a","attribs":{"href":"sequence_maps/UAS-TaDaG2-dPc-eCR.dna","download":"","title":"Download donor sequence map: UAS-TaDaG2-dPc-eCR.dna","aria-label":"Download donor sequence map: UAS-TaDaG2-dPc-eCR.dna","className":"inline-dl-icon"},"children":[{"name":"i","attribs":{"aria-hidden":"true","className":"bi bi-download"},"children":[]}]}]},{"name":"span","attribs":{"className":"name-with-download"},"children":[{"name":"a","attribs":{"href":"plasmids.html#plasmid-uas-tadag2-hp1a-ecr","title":"View in Plasmids (Table S1)","className":"insert-primary-link"},"children":["UAS-TaDaG2-HP1a-eCR"]},{"name":"a","attribs":{"href":"sequence_maps/UAS-TaDaG2-HP1a-eCR.dna","download":"","title":"Download donor sequence map: UAS-TaDaG2-HP1a-eCR.dna","aria-label":"Download donor sequence map: UAS-TaDaG2-HP1a-eCR.dna","className":"inline-dl-icon"},"children":[{"name":"i","attribs":{"aria-hidden":"true","className":"bi bi-download"},"children":[]}]}]},{"name":"span","attribs":{"className":"name-with-download"},"children":[{"name":"a","attribs":{"href":"plasmids.html#plasmid-uas-tadag2-dnmt3a-ecr","title":"View in Plasmids (Table S1)","className":"insert-primary-link"},"children":["UAS-TaDaG2-DNMT3A-eCR"]},{"name":"a","attribs":{"href":"sequence_maps/pUAS-TaDaG2-DNMT3A-eCR.gb","download":"","title":"Download donor sequence map: pUAS-TaDaG2-DNMT3A-eCR.gb","aria-label":"Download donor sequence map: pUAS-TaDaG2-DNMT3A-eCR.gb","className":"inline-dl-icon"},"children":[{"name":"i","attribs":{"aria-hidden":"true","className":"bi bi-download"},"children":[]}]}]},{"name":"span","attribs":{"className":"name-with-download"},"children":[{"name":"a","attribs":{"href":"plasmids.html#plasmid-puast-attb-gfp-dam-taf3phd","title":"View in Plasmids (Table S1)","className":"insert-primary-link"},"children":["pUAST-attB-GFP-Dam-TAF3phd"]},{"name":"a","attribs":{"href":"sequence_maps/pUAST-attB-GFP-Dam-TAF3phd.dna","download":"","title":"Download donor sequence map: pUAST-attB-GFP-Dam-TAF3phd.dna","aria-label":"Download donor sequence map: pUAST-attB-GFP-Dam-TAF3phd.dna","className":"inline-dl-icon"},"children":[{"name":"i","attribs":{"aria-hidden":"true","className":"bi bi-download"},"children":[]}]}]},{"name":"span","attribs":{"className":"name-with-download"},"children":[{"name":"a","attribs":{"href":"plasmids.html#plasmid-puast-attb-gfp-dam-2xtaf3phd","title":"View in Plasmids (Table S1)","className":"insert-primary-link"},"children":["pUAST-attB-GFP-Dam-2xTAF3phd"]},{"name":"a","attribs":{"href":"sequence_maps/pUAST-attB-GFP-Dam-2xTAF3phd.dna","download":"","title":"Download donor sequence map: pUAST-attB-GFP-Dam-2xTAF3phd.dna","aria-label":"Download donor sequence map: pUAST-attB-GFP-Dam-2xTAF3phd.dna","className":"inline-dl-icon"},"children":[{"name":"i","attribs":{"aria-hidden":"true","className":"bi bi-download"},"children":[]}]}]},{"name":"span","attribs":{"className":"name-with-download"},"children":[{"name":"a","attribs":{"href":"plasmids.html#plasmid-puast-attb-gfp-dam-2xtaf3phd","title":"View in Plasmids (Table S1)","className":"insert-primary-link"},"children":["pUAST-attB-GFP-Dam-2xTAF3phd"]},{"name":"a","attribs":{"href":"sequence_maps/pUAST-attB-GFP-Dam-2xTAF3phd.dna","download":"","title":"Download donor sequence map: pUAST-attB-GFP-Dam-2xTAF3phd.dna","aria-label":"Download donor sequence map: pUAST-attB-GFP-Dam-2xTAF3phd.dna","className":"inline-dl-icon"},"children":[{"name":"i","attribs":{"aria-hidden":"true","className":"bi bi-download"},"children":[]}]}]},{"name":"span","attribs":{"className":"name-with-download"},"children":[{"name":"a","attribs":{"href":"plasmids.html#plasmid-puast-attb-gfp-dam-19e5","title":"View in Plasmids (Table S1)","className":"insert-primary-link"},"children":["pUAST-attB-GFP-Dam-19E5"]},{"name":"a","attribs":{"href":"sequence_maps/pUAST-attB-GFP-Dam-19E5.dna","download":"","title":"Download donor sequence map: pUAST-attB-GFP-Dam-19E5.dna","aria-label":"Download donor sequence map: pUAST-attB-GFP-Dam-19E5.dna","className":"inline-dl-icon"},"children":[{"name":"i","attribs":{"aria-hidden":"true","className":"bi bi-download"},"children":[]}]}]},{"name":"span","attribs":{"className":"name-with-download"},"children":[{"name":"a","attribs":{"href":"plasmids.html#plasmid-puast-attb-gfp-19e5-dam","title":"View in Plasmids (Table S1)","className":"insert-primary-link"},"children":["pUAST-attB-GFP-19E5-Dam"]},{"name":"a","attribs":{"href":"sequence_maps/pUAST-attB-GFP-19E5-Dam.dna","download":"","title":"Download donor sequence map: pUAST-attB-GFP-19E5-Dam.dna","aria-label":"Download donor sequence map: pUAST-attB-GFP-19E5-Dam.dna","className":"inline-dl-icon"},"children":[{"name":"i","attribs":{"aria-hidden":"true","className":"bi bi-download"},"children":[]}]}]},{"name":"span","attribs":{"className":"name-with-download"},"children":[{"name":"a","attribs":{"href":"plasmids.html#plasmid-puast-attb-gfp-dam-2xcbx1cd","title":"View in Plasmids (Table S1)","className":"insert-primary-link"},"children":["pUAST-attB-GFP-Dam-2xCBX1cd"]},{"name":"a","attribs":{"href":"sequence_maps/pUAST-attB-GFP-Dam-2xCBX1cd.dna","download":"","title":"Download donor sequence map: pUAST-attB-GFP-Dam-2xCBX1cd.dna","aria-label":"Download donor sequence map: pUAST-attB-GFP-Dam-2xCBX1cd.dna","className":"inline-dl-icon"},"children":[{"name":"i","attribs":{"aria-hidden":"true","className":"bi bi-download"},"children":[]}]}]},{"name":"span","attribs":{"className":"name-with-download"},"children":[{"name":"a","attribs":{"href":"plasmids.html#plasmid-puast-attb-gfp-dam-2xcbx1cd","title":"View in Plasmids (Table S1)","className":"insert-primary-link"},"children":["pUAST-attB-GFP-Dam-2xCBX1cd"]},{"name":"a","attribs":{"href":"sequence_maps/pUAST-attB-GFP-Dam-2xCBX1cd.dna","download":"","title":"Download donor sequence map: pUAST-attB-GFP-Dam-2xCBX1cd.dna","aria-label":"Download donor sequence map: pUAST-attB-GFP-Dam-2xCBX1cd.dna","className":"inline-dl-icon"},"children":[{"name":"i","attribs":{"aria-hidden":"true","className":"bi bi-download"},"children":[]}]}]},{"name":"span","attribs":{"className":"name-with-download"},"children":[{"name":"a","attribs":{"href":"plasmids.html#plasmid-puast-attb-gfp-dam-2xsth1brd","title":"View in Plasmids (Table S1)","className":"insert-primary-link"},"children":["pUAST-attB-GFP-Dam-2xSTH1brd"]},{"name":"a","attribs":{"href":"sequence_maps/pUAST-attB-GFP-Dam-2xSTH1brd.dna","download":"","title":"Download donor sequence map: pUAST-attB-GFP-Dam-2xSTH1brd.dna","aria-label":"Download donor sequence map: pUAST-attB-GFP-Dam-2xSTH1brd.dna","className":"inline-dl-icon"},"children":[{"name":"i","attribs":{"aria-hidden":"true","className":"bi bi-download"},"children":[]}]}]},{"name":"span","attribs":{"className":"name-with-download"},"children":[{"name":"a","attribs":{"href":"plasmids.html#plasmid-puast-attb-gfp-dam-2xsth1brdwq","title":"View in Plasmids (Table S1)","className":"insert-primary-link"},"children":["pUAST-attB-GFP-Dam-2xSTH1brdWQ"]},{"name":"a","attribs":{"href":"sequence_maps/pUAST-attB-GFP-Dam-2xSTH1brdWQ.dna","download":"","title":"Download donor sequence map: pUAST-attB-GFP-Dam-2xSTH1brdWQ.dna","aria-label":"Download donor sequence map: pUAST-attB-GFP-Dam-2xSTH1brdWQ.dna","className":"inline-dl-icon"},"children":[{"name":"i","attribs":{"aria-hidden":"true","className":"bi bi-download"},"children":[]}]}]},{"name":"span","attribs":{"className":"name-with-download"},"children":[{"name":"a","attribs":{"href":"plasmids.html#plasmid-puast-attb-gfp-dam-2xsth1brdwq","title":"View in Plasmids (Table S1)","className":"insert-primary-link"},"children":["pUAST-attB-GFP-Dam-2xSTH1brdWQ"]},{"name":"a","attribs":{"href":"sequence_maps/pUAST-attB-GFP-Dam-2xSTH1brdWQ.dna","download":"","title":"Download donor sequence map: pUAST-attB-GFP-Dam-2xSTH1brdWQ.dna","aria-label":"Download donor sequence map: pUAST-attB-GFP-Dam-2xSTH1brdWQ.dna","className":"inline-dl-icon"},"children":[{"name":"i","attribs":{"aria-hidden":"true","className":"bi bi-download"},"children":[]}]}]},{"name":"span","attribs":{"className":"name-with-download"},"children":[{"name":"a","attribs":{"href":"plasmids.html#plasmid-puast-attb-gfp-dam-2xcbx7cd","title":"View in Plasmids (Table S1)","className":"insert-primary-link"},"children":["pUAST-attB-GFP-Dam-2xCBX7cd"]},{"name":"a","attribs":{"href":"sequence_maps/pUAST-attB-GFP-Dam-2xCBX7cd.dna","download":"","title":"Download donor sequence map: pUAST-attB-GFP-Dam-2xCBX7cd.dna","aria-label":"Download donor sequence map: pUAST-attB-GFP-Dam-2xCBX7cd.dna","className":"inline-dl-icon"},"children":[{"name":"i","attribs":{"aria-hidden":"true","className":"bi bi-download"},"children":[]}]}]},{"name":"span","attribs":{"className":"name-with-download"},"children":[{"name":"a","attribs":{"href":"plasmids.html#plasmid-puast-attb-gfp-dam-2xcbx7cd","title":"View in Plasmids (Table S1)","className":"insert-primary-link"},"children":["pUAST-attB-GFP-Dam-2xCBX7cd"]},{"name":"a","attribs":{"href":"sequence_maps/pUAST-attB-GFP-Dam-2xCBX7cd.dna","download":"","title":"Download donor sequence map: pUAST-attB-GFP-Dam-2xCBX7cd.dna","aria-label":"Download donor sequence map: pUAST-attB-GFP-Dam-2xCBX7cd.dna","className":"inline-dl-icon"},"children":[{"name":"i","attribs":{"aria-hidden":"true","className":"bi bi-download"},"children":[]}]}]},{"name":"span","attribs":{"className":"name-with-download"},"children":[{"name":"a","attribs":{"href":"plasmids.html#plasmid-pdestsvaw-quas-lt3-dam","title":"View in Plasmids (Table S1)","className":"insert-primary-link"},"children":["pDESTsvaw-QUAS-LT3-Dam"]},{"name":"a","attribs":{"href":"sequence_maps/pDESTsvaw-QUAS-LT3-Dam.xdna","download":"","title":"Download donor sequence map: pDESTsvaw-QUAS-LT3-Dam.xdna","aria-label":"Download donor sequence map: pDESTsvaw-QUAS-LT3-Dam.xdna","className":"inline-dl-icon"},"children":[{"name":"i","attribs":{"aria-hidden":"true","className":"bi bi-download"},"children":[]}]}]},{"name":"span","attribs":{"className":"name-with-download"},"children":[{"name":"a","attribs":{"href":"plasmids.html#plasmid-pdestsvaw-quas-lt3-dam-polii","title":"View in Plasmids (Table S1)","className":"insert-primary-link"},"children":["pDESTsvaw-QUAS-LT3-Dam PolII"]},{"name":"a","attribs":{"href":"sequence_maps/pDESTsvaw-QUAS-LT3-Dam%20PolII.xdna","download":"","title":"Download donor sequence map: pDESTsvaw-QUAS-LT3-Dam PolII.xdna","aria-label":"Download donor sequence map: pDESTsvaw-QUAS-LT3-Dam PolII.xdna","className":"inline-dl-icon"},"children":[{"name":"i","attribs":{"aria-hidden":"true","className":"bi bi-download"},"children":[]}]}]},{"name":"span","attribs":{"className":"name-with-download"},"children":[{"name":"a","attribs":{"href":"plasmids.html#plasmid-pdestsvaw-lexaop-lt3-dam","title":"View in Plasmids (Table S1)","className":"insert-primary-link"},"children":["pDESTsvaw-LexAOp-LT3-Dam"]},{"name":"a","attribs":{"href":"sequence_maps/pDESTsvaw-LexAOp-LT3-Dam.xdna","download":"","title":"Download donor sequence map: pDESTsvaw-LexAOp-LT3-Dam.xdna","aria-label":"Download donor sequence map: pDESTsvaw-LexAOp-LT3-Dam.xdna","className":"inline-dl-icon"},"children":[{"name":"i","attribs":{"aria-hidden":"true","className":"bi bi-download"},"children":[]}]}]},{"name":"span","attribs":{"className":"name-with-download"},"children":[{"name":"a","attribs":{"href":"plasmids.html#plasmid-pdestsvaw-lexaop-lt3-dam-polii","title":"View in Plasmids (Table S1)","className":"insert-primary-link"},"children":["pDESTsvaw-LexAOp-LT3-Dam PolII"]},{"name":"a","attribs":{"href":"sequence_maps/pDESTsvaw-LexAOp-LT3-Dam%20PolII.xdna","download":"","title":"Download donor sequence map: pDESTsvaw-LexAOp-LT3-Dam PolII.xdna","aria-label":"Download donor sequence map: pDESTsvaw-LexAOp-LT3-Dam PolII.xdna","className":"inline-dl-icon"},"children":[{"name":"i","attribs":{"aria-hidden":"true","className":"bi bi-download"},"children":[]}]}]},{"name":"span","attribs":{"className":"name-with-download"},"children":[{"name":"a","attribs":{"href":"plasmids.html#plasmid-prosa26-ibcatdam","title":"View plasmid entry: pRosa26-ibCatDam","className":"insert-primary-link"},"children":["Rosa26-ibCatDam"]},{"name":"a","attribs":{"href":"sequence_maps/pRosa26-ibCatDam.gb","download":"","title":"Download donor sequence map: pRosa26-ibCatDam.gb","aria-label":"Download donor sequence map: pRosa26-ibCatDam.gb","className":"inline-dl-icon"},"children":[{"name":"i","attribs":{"aria-hidden":"true","className":"bi bi-download"},"children":[]}]}]},{"name":"span","attribs":{"className":"name-with-download"},"children":[{"name":"a","attribs":{"href":"plasmids.html#plasmid-prosa26-idam","title":"View plasmid entry: pRosa26-iDam","className":"insert-primary-link"},"children":["Rosa26-iDam"]},{"name":"a","attribs":{"href":"sequence_maps/pRosa26-iDam.gb","download":"","title":"Download donor sequence map: pRosa26-iDam.gb","aria-label":"Download donor sequence map: pRosa26-iDam.gb","className":"inline-dl-icon"},"children":[{"name":"i","attribs":{"aria-hidden":"true","className":"bi bi-download"},"children":[]}]}]},"—","—","—","—","—","—","—"],"minWidth":265},{"id":"Application","name":"Application","type":"character","cell":["Control Dam / Accessibility","NanoDam","NanoDam","NanoDam","NanoDam","Gene expression","Histone mark TaDa (H3K27me3)","Control Dam / Accessibility","Chromatin state (SWI/SNF)","Chromatin state (general compaction)","Chromatin state (Nuclear lamina association)","Histone mark TaDa (H3K36me3)","Chromatin state (H3K27me3 reader)","Chromatin state (Heterochromatin / H3K9me3)","Gene expression","NanoDam","Histone mark TaDa (H3K4me3)","Histone mark TaDa (H3K27me3)","Histone mark TaDa (H3K27me3)","Histone mark TaDa (H3K9me3)","Histone mark TaDa (H3K36me3)","Histone mark TaDa (H3K4me3)","Histone mark TaDa (H3K4me3)","Histone mark TaDa (H3K4me3)","Histone mark TaDa (H3K9ac)","Histone mark TaDa (H3K9ac)","Histone mark TaDa (H3K9me)","Histone mark TaDa (H3K9me)","Histone mark TaDa (H3K14ac?)","Histone mark TaDa (H3K14ac?)","Histone mark TaDa (H3K14ac?)","Histone mark TaDa (H3K27me3)","Histone mark TaDa (H3K27me3)","Control Dam / Accessibility","Gene expression","Control Dam / Accessibility","Gene expression","bCatenin DamID","TaDa control","NanoDam","NanoDam","Gene expression","Control Dam / Accessibility","Control Dam / Accessibility","Transcription factor TaDa","Chromatin factor TaDa"],"minWidth":205},{"id":"Species","name":"Species","type":"character","cell":["Drosophila melanogaster (fly)","Drosophila melanogaster (fly)","Drosophila melanogaster (fly)","Drosophila melanogaster (fly)","Drosophila melanogaster (fly)","Drosophila melanogaster (fly)","Drosophila melanogaster (fly)","Drosophila melanogaster (fly)","Drosophila melanogaster (fly)","Drosophila melanogaster (fly)","Drosophila melanogaster (fly)","Drosophila melanogaster (fly)","Drosophila melanogaster (fly)","Drosophila melanogaster (fly)","Drosophila melanogaster (fly)","Drosophila melanogaster (fly)","Drosophila melanogaster (fly)","Drosophila melanogaster (fly)","Drosophila melanogaster (fly)","Drosophila melanogaster (fly)","Drosophila melanogaster (fly)","Drosophila melanogaster (fly)","Drosophila melanogaster (fly)","Drosophila melanogaster (fly)","Drosophila melanogaster (fly)","Drosophila melanogaster (fly)","Drosophila melanogaster (fly)","Drosophila melanogaster (fly)","Drosophila melanogaster (fly)","Drosophila melanogaster (fly)","Drosophila melanogaster (fly)","Drosophila melanogaster (fly)","Drosophila melanogaster (fly)","Drosophila melanogaster (fly)","Drosophila melanogaster (fly)","Drosophila melanogaster (fly)","Drosophila melanogaster (fly)","Mus musculus (mouse)","Mus musculus (mouse)","Caenorhabditis elegans (nematode)","Caenorhabditis elegans (nematode)","Caenorhabditis elegans (nematode)","Caenorhabditis elegans (nematode)","Caenorhabditis elegans (nematode)","Caenorhabditis elegans (nematode)","Caenorhabditis elegans (nematode)"],"minWidth":195,"filterMethod":"function(rows, columnId, filterValue) {\n    if (!filterValue) return rows;\n    return rows.filter(function(row) {\n      return row.values[columnId] === filterValue;\n    });\n  }","filterInput":{"name":"select","attribs":{"aria-label":"Filter Species","className":"catalogue-select-filter","onChange":"function(_e){(function(event){Reactable.setFilter('transgenics-table', 'Species', event.target.value || undefined)}).apply(event.target,[_e])}"},"children":[{"name":"option","attribs":{"value":""},"children":["All"]},{"name":"option","attribs":{"value":"Caenorhabditis elegans (nematode)"},"children":["Caenorhabditis elegans (nematode)"]},{"name":"option","attribs":{"value":"Drosophila melanogaster (fly)"},"children":["Drosophila melanogaster (fly)"]},{"name":"option","attribs":{"value":"Mus musculus (mouse)"},"children":["Mus musculus (mouse)"]}]}},{"id":"Genomic insertion site","name":"Genomic insertion site","type":"character","cell":["attP2 (III)","attP40 (II)","attP2 (III)","attP40 (II)","attP2 (III)","attP2 (III)","attP2 (III)","attP2 (III)","attP2 (III)","attP2 (III)","attP2 (III)","attP2 (III)","attP2 (III)","attP2 (III)","attP2 (III)","attP2 (III)","attP2 (III)","attP2 (III)","attP2 (III)","attP2 (III)","attP2 (III)","attP2 (III)","attP2 (III)","VK00022 (II)","attP2 (III)","attP2 (III)","attP2 (III)","VK00022 (II)","attP2 (III)","attP2 (III)","VK00022 (II)","attP2 (III)","VK00022 (II)","attP2 (III)","attP2 (III)","attP2 (III)","attP2 (III)","Rosa26 locus targeting","Rosa26 locus targeting","Single-copy insertion","Single-copy insertion","Single-copy insertion","Single-copy insertion","Single-copy insertion","Single-copy insertion","Single-copy insertion"],"minWidth":165,"filterMethod":"function(rows, columnId, filterValue) {\n    if (!filterValue) return rows;\n    return rows.filter(function(row) {\n      return row.values[columnId] === filterValue;\n    });\n  }","filterInput":{"name":"select","attribs":{"aria-label":"Filter Genomic insertion site","className":"catalogue-select-filter","onChange":"function(_e){(function(event){Reactable.setFilter('transgenics-table', 'Genomic insertion site', event.target.value || undefined)}).apply(event.target,[_e])}"},"children":[{"name":"option","attribs":{"value":""},"children":["All"]},{"name":"option","attribs":{"value":"attP2 (III)"},"children":["attP2 (III)"]},{"name":"option","attribs":{"value":"attP40 (II)"},"children":["attP40 (II)"]},{"name":"option","attribs":{"value":"Rosa26 locus targeting"},"children":["Rosa26 locus targeting"]},{"name":"option","attribs":{"value":"Single-copy insertion"},"children":["Single-copy insertion"]},{"name":"option","attribs":{"value":"VK00022 (II)"},"children":["VK00022 (II)"]}]}},{"id":"Expression control","name":"Expression control","type":"character","cell":["GAL4–UAS","GAL4–UAS","GAL4–UAS","LexA–LexAop","LexA–LexAop","GAL4–UAS","GAL4–UAS","GAL4–UAS","GAL4–UAS","GAL4–UAS","GAL4–UAS","GAL4–UAS","GAL4–UAS","GAL4–UAS","GAL4–UAS","GAL4–UAS","GAL4–UAS","GAL4–UAS","GAL4–UAS","GAL4–UAS","GAL4–UAS","GAL4–UAS","GAL4–UAS","GAL4–UAS","GAL4–UAS","GAL4–UAS","GAL4–UAS","GAL4–UAS","GAL4–UAS","GAL4–UAS","GAL4–UAS","GAL4–UAS","GAL4–UAS","QF2–QUAS","QF2–QUAS","LexA–LexAop","LexA–LexAop","Cre–Lox","Cre–Lox","Constitutive","Constitutive","Constitutive","Constitutive","Constitutive","Constitutive","Constitutive"],"minWidth":160,"filterMethod":"function(rows, columnId, filterValue) {\n    if (!filterValue) return rows;\n    return rows.filter(function(row) {\n      return row.values[columnId] === filterValue;\n    });\n  }","filterInput":{"name":"select","attribs":{"aria-label":"Filter Expression control","className":"catalogue-select-filter","onChange":"function(_e){(function(event){Reactable.setFilter('transgenics-table', 'Expression control', event.target.value || undefined)}).apply(event.target,[_e])}"},"children":[{"name":"option","attribs":{"value":""},"children":["All"]},{"name":"option","attribs":{"value":"Constitutive"},"children":["Constitutive"]},{"name":"option","attribs":{"value":"Cre–Lox"},"children":["Cre–Lox"]},{"name":"option","attribs":{"value":"GAL4–UAS"},"children":["GAL4–UAS"]},{"name":"option","attribs":{"value":"LexA–LexAop"},"children":["LexA–LexAop"]},{"name":"option","attribs":{"value":"QF2–QUAS"},"children":["QF2–QUAS"]}]}},{"id":"References","name":"References","type":"character","cell":[{"name":"Fragment","attribs":[],"children":["i4Dam as in (Wit et al., 2025; ",{"name":"a","attribs":{"href":"https://pubmed.ncbi.nlm.nih.gov/41087863/","target":"_blank","rel":"noopener noreferrer"},"children":["PMID: 41087863"]},")"]},{"name":"Fragment","attribs":[],"children":["i4Dam as in (Wit et al., 2025; ",{"name":"a","attribs":{"href":"https://pubmed.ncbi.nlm.nih.gov/41087863/","target":"_blank","rel":"noopener noreferrer"},"children":["PMID: 41087863"]},"); VHHGFP4-Dam as in (Tang et al., 2022; ",{"name":"a","attribs":{"href":"https://pubmed.ncbi.nlm.nih.gov/35483359/","target":"_blank","rel":"noopener noreferrer"},"children":["PMID: 35483359"]},")"]},{"name":"Fragment","attribs":[],"children":["i4Dam as in (Wit et al., 2025; ",{"name":"a","attribs":{"href":"https://pubmed.ncbi.nlm.nih.gov/41087863/","target":"_blank","rel":"noopener noreferrer"},"children":["PMID: 41087863"]},"); VHHGFP4-Dam as in (Tang et al., 2022; ",{"name":"a","attribs":{"href":"https://pubmed.ncbi.nlm.nih.gov/35483359/","target":"_blank","rel":"noopener noreferrer"},"children":["PMID: 35483359"]},")"]},{"name":"Fragment","attribs":[],"children":["i4Dam as in (Wit et al., 2025; ",{"name":"a","attribs":{"href":"https://pubmed.ncbi.nlm.nih.gov/41087863/","target":"_blank","rel":"noopener noreferrer"},"children":["PMID: 41087863"]},"); VHHGFP4-Dam as in (Tang et al., 2022; ",{"name":"a","attribs":{"href":"https://pubmed.ncbi.nlm.nih.gov/35483359/","target":"_blank","rel":"noopener noreferrer"},"children":["PMID: 35483359"]},")"]},{"name":"Fragment","attribs":[],"children":["i4Dam as in (Wit et al., 2025; ",{"name":"a","attribs":{"href":"https://pubmed.ncbi.nlm.nih.gov/41087863/","target":"_blank","rel":"noopener noreferrer"},"children":["PMID: 41087863"]},"); VHHGFP4-Dam as in (Tang et al., 2022; ",{"name":"a","attribs":{"href":"https://pubmed.ncbi.nlm.nih.gov/35483359/","target":"_blank","rel":"noopener noreferrer"},"children":["PMID: 35483359"]},")"]},{"name":"Fragment","attribs":[],"children":["44B12m23 as in (Ohishi et al., 2022; ",{"name":"a","attribs":{"href":"https://pubmed.ncbi.nlm.nih.gov/36539402/","target":"_blank","rel":"noopener noreferrer"},"children":["PMID: 36539402"]},")"]},{"name":"Fragment","attribs":[],"children":["2E12LI as in (Tjalsma et al., 2021; ",{"name":"a","attribs":{"href":"https://pubmed.ncbi.nlm.nih.gov/33605056/","target":"_blank","rel":"noopener noreferrer"},"children":["PMID 33605056"]},"); i4Dam as in (Wit et al., 2025; ",{"name":"a","attribs":{"href":"https://pubmed.ncbi.nlm.nih.gov/41087863/","target":"_blank","rel":"noopener noreferrer"},"children":["PMID: 41087863"]},")"]},{"name":"Fragment","attribs":[],"children":["Delandre et al., 2022; bioRxiv: ",{"name":"a","attribs":{"href":"https://doi.org/10.1101/2022.10.30.514435","target":"_blank","rel":"noopener noreferrer"},"children":["https://doi.org/10.1101/2022.10.30.514435"]}]},{"name":"Fragment","attribs":[],"children":["Delandre et al., 2022; bioRxiv: ",{"name":"a","attribs":{"href":"https://doi.org/10.1101/2022.10.30.514435","target":"_blank","rel":"noopener noreferrer"},"children":["https://doi.org/10.1101/2022.10.30.514435"]}]},{"name":"Fragment","attribs":[],"children":["Delandre et al., 2022; bioRxiv: ",{"name":"a","attribs":{"href":"https://doi.org/10.1101/2022.10.30.514435","target":"_blank","rel":"noopener noreferrer"},"children":["https://doi.org/10.1101/2022.10.30.514435"]}]},{"name":"Fragment","attribs":[],"children":["Delandre et al., 2022; bioRxiv: ",{"name":"a","attribs":{"href":"https://doi.org/10.1101/2022.10.30.514435","target":"_blank","rel":"noopener noreferrer"},"children":["https://doi.org/10.1101/2022.10.30.514435"]}]},{"name":"Fragment","attribs":[],"children":["Delandre et al., 2022; bioRxiv: ",{"name":"a","attribs":{"href":"https://doi.org/10.1101/2022.10.30.514435","target":"_blank","rel":"noopener noreferrer"},"children":["https://doi.org/10.1101/2022.10.30.514435"]}]},{"name":"Fragment","attribs":[],"children":["Delandre et al., 2022; bioRxiv: ",{"name":"a","attribs":{"href":"https://doi.org/10.1101/2022.10.30.514435","target":"_blank","rel":"noopener noreferrer"},"children":["https://doi.org/10.1101/2022.10.30.514435"]}]},{"name":"Fragment","attribs":[],"children":["Delandre et al., 2022; bioRxiv: ",{"name":"a","attribs":{"href":"https://doi.org/10.1101/2022.10.30.514435","target":"_blank","rel":"noopener noreferrer"},"children":["https://doi.org/10.1101/2022.10.30.514435"]}]},{"name":"Fragment","attribs":[],"children":["Delandre et al., 2022; bioRxiv: ",{"name":"a","attribs":{"href":"https://doi.org/10.1101/2022.10.30.514435","target":"_blank","rel":"noopener noreferrer"},"children":["https://doi.org/10.1101/2022.10.30.514435"]}]},{"name":"Fragment","attribs":[],"children":["Delandre et al., 2022; bioRxiv: ",{"name":"a","attribs":{"href":"https://doi.org/10.1101/2020.04.17.045948","target":"_blank","rel":"noopener noreferrer"},"children":["https://doi.org/10.1101/2020.04.17.045948"]}]},{"name":"Fragment","attribs":[],"children":["Delandre et al., 2022; bioRxiv: ",{"name":"a","attribs":{"href":"https://doi.org/10.1101/2022.10.30.514435","target":"_blank","rel":"noopener noreferrer"},"children":["https://doi.org/10.1101/2022.10.30.514435"]}]},"Unpublished","Unpublished",{"name":"Fragment","attribs":[],"children":["Delandre et al., 2022; bioRxiv: ",{"name":"a","attribs":{"href":"https://doi.org/10.1101/2022.10.30.514435","target":"_blank","rel":"noopener noreferrer"},"children":["https://doi.org/10.1101/2022.10.30.514435"]}]},"Unpublished",{"name":"Fragment","attribs":[],"children":["TAF3-PHD as in (Kungulobski et al., 2016; ",{"name":"a","attribs":{"href":"https://pubmed.ncbi.nlm.nih.gov/27006701/","target":"_blank","rel":"noopener noreferrer"},"children":["PMID 27006701"]},")"]},{"name":"Fragment","attribs":[],"children":["TAF3-PHD as in (Kungulobski et al., 2016; ",{"name":"a","attribs":{"href":"https://pubmed.ncbi.nlm.nih.gov/27006701/","target":"_blank","rel":"noopener noreferrer"},"children":["PMID 27006701"]},")"]},{"name":"Fragment","attribs":[],"children":["TAF3-PHD as in (Kungulobski et al., 2016; ",{"name":"a","attribs":{"href":"https://pubmed.ncbi.nlm.nih.gov/27006701/","target":"_blank","rel":"noopener noreferrer"},"children":["PMID 27006701"]},")"]},{"name":"Fragment","attribs":[],"children":["19E5 as in (Sato et al., 2013; ",{"name":"a","attribs":{"href":"https://pubmed.ncbi.nlm.nih.gov/23942372/","target":"_blank","rel":"noopener noreferrer"},"children":["PMID 23942372"]},")"]},{"name":"Fragment","attribs":[],"children":["19E5 as in (Sato et al., 2013; ",{"name":"a","attribs":{"href":"https://pubmed.ncbi.nlm.nih.gov/23942372/","target":"_blank","rel":"noopener noreferrer"},"children":["PMID 23942372"]},")"]},{"name":"Fragment","attribs":[],"children":["Cbx1 chromodomain as in (Kungulovski et al., 2014; ",{"name":"a","attribs":{"href":"https://pubmed.ncbi.nlm.nih.gov/25301795/","target":"_blank","rel":"noopener noreferrer"},"children":["PMID: 25301795"]},")"]},{"name":"Fragment","attribs":[],"children":["Cbx1 chromodomain as in (Kungulovski et al., 2014; ",{"name":"a","attribs":{"href":"https://pubmed.ncbi.nlm.nih.gov/25301795/","target":"_blank","rel":"noopener noreferrer"},"children":["PMID: 25301795"]},")"]},{"name":"Fragment","attribs":[],"children":["yeast STH1 bromodomain AA1248-1359 as in (Chen et al., 2020; ",{"name":"a","attribs":{"href":"https://pubmed.ncbi.nlm.nih.gov/31711754/","target":"_blank","rel":"noopener noreferrer"},"children":["PMID: 31711754"]},")"]},{"name":"Fragment","attribs":[],"children":["yeast STH1 bromodomain AA1248-1359 W1338Q mutation as in (Blus et al., 2019; ",{"name":"a","attribs":{"href":"https://pubmed.ncbi.nlm.nih.gov/31327661/","target":"_blank","rel":"noopener noreferrer"},"children":["PMID: 31327661"]},")"]},{"name":"Fragment","attribs":[],"children":["yeast STH1 bromodomain AA1248-1359 W1338Q mutation as in (Blus et al., 2019; ",{"name":"a","attribs":{"href":"https://pubmed.ncbi.nlm.nih.gov/31327661/","target":"_blank","rel":"noopener noreferrer"},"children":["PMID: 31327661"]},")"]},{"name":"Fragment","attribs":[],"children":["Cbx7 chromodomain as in (Kungulovski et al., 2014; ",{"name":"a","attribs":{"href":"https://pubmed.ncbi.nlm.nih.gov/25301795/","target":"_blank","rel":"noopener noreferrer"},"children":["PMID: 25301795"]},")"]},{"name":"Fragment","attribs":[],"children":["Cbx7 chromodomain as in (Kungulovski et al., 2014; ",{"name":"a","attribs":{"href":"https://pubmed.ncbi.nlm.nih.gov/25301795/","target":"_blank","rel":"noopener noreferrer"},"children":["PMID: 25301795"]},")"]},{"name":"Fragment","attribs":[],"children":["Gualtieri et al, 2026; ",{"name":"a","attribs":{"href":"https://pubmed.ncbi.nlm.nih.gov/42412938/","target":"_blank","rel":"noopener noreferrer"},"children":["PMID: 42412938"]}]},{"name":"Fragment","attribs":[],"children":["Gualtieri et al, 2026; ",{"name":"a","attribs":{"href":"https://pubmed.ncbi.nlm.nih.gov/42412938/","target":"_blank","rel":"noopener noreferrer"},"children":["PMID: 42412938"]}]},"Unpublished; This paper","Unpublished; This paper","Unpublished; This paper","Unpublished; This paper",{"name":"Fragment","attribs":[],"children":["Yee et al., 2023; ",{"name":"a","attribs":{"href":"https://doi.org/10.1101/2023.05.31.543105","target":"_blank","rel":"noopener noreferrer"},"children":["bioRxiv 2023.05.31.543105"]}]},{"name":"Fragment","attribs":[],"children":["Yee et al., 2023; bioRxiv ",{"name":"a","attribs":{"href":"https://doi.org/10.1101/2023.05.31.543105","target":"_blank","rel":"noopener noreferrer"},"children":["https://doi.org/10.1101/2023.05.31.543105"]}]},{"name":"Fragment","attribs":[],"children":["Katsanos et al., 2021; ",{"name":"a","attribs":{"href":"https://pubmed.ncbi.nlm.nih.gov/34397094/","target":"_blank","rel":"noopener noreferrer"},"children":["PMID: 34397094"]}]},{"name":"Fragment","attribs":[],"children":["Katsanos et al., 2021; ",{"name":"a","attribs":{"href":"https://pubmed.ncbi.nlm.nih.gov/34397094/","target":"_blank","rel":"noopener noreferrer"},"children":["PMID: 34397094"]}]},{"name":"Fragment","attribs":[],"children":["Ferrando-Marco et al. bioRxiv ",{"name":"a","attribs":{"href":"https://doi.org/10.64898/2026.02.23.707389","target":"_blank","rel":"noopener noreferrer"},"children":["https://doi.org/10.64898/2026.02.23.707389"]}]},{"name":"Fragment","attribs":[],"children":["Katsanos and Barkoulas, 2022; ",{"name":"a","attribs":{"href":"https://pubmed.ncbi.nlm.nih.gov/35119932/","target":"_blank","rel":"noopener noreferrer"},"children":["PMID: 35119932"]}]},{"name":"Fragment","attribs":[],"children":["Ferrando-Marco et al. bioRxiv ",{"name":"a","attribs":{"href":"https://doi.org/10.64898/2026.02.23.707389","target":"_blank","rel":"noopener noreferrer"},"children":["https://doi.org/10.64898/2026.02.23.707389"]}]}],"minWidth":260},{"id":"Source (lab)","name":"Source (lab)","type":"character","cell":["Jelle van den Ameele","Jelle van den Ameele","Jelle van den Ameele","Jelle van den Ameele","Jelle van den Ameele","Jelle van den Ameele","Jelle van den Ameele","Owen Marshall","Owen Marshall","Owen Marshall","Owen Marshall","Owen Marshall","Owen Marshall","Owen Marshall","Owen Marshall","Owen Marshall","Owen Marshall","Owen Marshall","Owen Marshall","Owen Marshall","Owen Marshall","Matthias Landgraf","Matthias Landgraf","Matthias Landgraf","Matthias Landgraf","Matthias Landgraf","Matthias Landgraf","Matthias Landgraf","Matthias Landgraf","Matthias Landgraf","Matthias Landgraf","Matthias Landgraf","Matthias Landgraf","Pauline Spéder","Pauline Spéder","Pauline Spéder","Pauline Spéder","Keisuke Kaji","Keisuke Kaji","David Matus","Michalis Barkoulas","Michalis Barkoulas","Michalis Barkoulas","Michalis Barkoulas","Michalis Barkoulas","Michalis Barkoulas"],"minWidth":160,"filterMethod":"function(rows, columnId, filterValue) {\n    if (!filterValue) return rows;\n    return rows.filter(function(row) {\n      return row.values[columnId] === filterValue;\n    });\n  }","filterInput":{"name":"select","attribs":{"aria-label":"Filter Source (lab)","className":"catalogue-select-filter","onChange":"function(_e){(function(event){Reactable.setFilter('transgenics-table', 'Source (lab)', event.target.value || undefined)}).apply(event.target,[_e])}"},"children":[{"name":"option","attribs":{"value":""},"children":["All"]},{"name":"option","attribs":{"value":"David Matus"},"children":["David Matus"]},{"name":"option","attribs":{"value":"Jelle van den Ameele"},"children":["Jelle van den Ameele"]},{"name":"option","attribs":{"value":"Keisuke Kaji"},"children":["Keisuke Kaji"]},{"name":"option","attribs":{"value":"Matthias Landgraf"},"children":["Matthias Landgraf"]},{"name":"option","attribs":{"value":"Michalis Barkoulas"},"children":["Michalis Barkoulas"]},{"name":"option","attribs":{"value":"Owen Marshall"},"children":["Owen Marshall"]},{"name":"option","attribs":{"value":"Pauline Spéder"},"children":["Pauline Spéder"]}]}},{"id":"Availability","name":"Availability","type":"character","cell":["Deposit reference pending","Deposit reference pending","Deposit reference pending","Deposit reference pending","Deposit reference pending","Deposit reference pending","Deposit reference pending","Deposit reference pending","Deposit reference pending","Deposit reference pending","Deposit reference pending","Deposit reference pending","Deposit reference pending","Deposit reference pending","Deposit reference pending","Deposit reference pending","Deposit reference pending","Deposit reference pending","Deposit reference pending","Deposit reference pending","Deposit reference pending","Deposit reference pending","Deposit reference pending","Deposit reference pending","Deposit reference pending","Deposit reference pending","Deposit reference pending","Deposit reference pending","Deposit reference pending","Deposit reference pending","Deposit reference pending","Deposit reference pending","Deposit reference pending","Deposit reference pending","Deposit reference pending","Deposit reference pending","Deposit reference pending",{"name":"Fragment","attribs":[],"children":["Upon request (",{"name":"a","attribs":{"href":"mailto:keisuke.kaji@ed.ac.uk"},"children":["keisuke.kaji@ed.ac.uk"]},")"]},{"name":"Fragment","attribs":[],"children":["Upon request (",{"name":"a","attribs":{"href":"mailto:keisuke.kaji@ed.ac.uk"},"children":["keisuke.kaji@ed.ac.uk"]},")"]},{"name":"Fragment","attribs":[],"children":["Upon request (",{"name":"a","attribs":{"href":"mailto:m.barkoulas@imperial.ac.uk"},"children":["m.barkoulas@imperial.ac.uk"]},")"]},{"name":"Fragment","attribs":[],"children":["Upon request (",{"name":"a","attribs":{"href":"mailto:m.barkoulas@imperial.ac.uk"},"children":["m.barkoulas@imperial.ac.uk"]},")"]},{"name":"Fragment","attribs":[],"children":["Upon request (",{"name":"a","attribs":{"href":"mailto:m.barkoulas@imperial.ac.uk"},"children":["m.barkoulas@imperial.ac.uk"]},")"]},{"name":"Fragment","attribs":[],"children":["Upon request (",{"name":"a","attribs":{"href":"mailto:m.barkoulas@imperial.ac.uk"},"children":["m.barkoulas@imperial.ac.uk"]},")"]},{"name":"Fragment","attribs":[],"children":["Upon request (",{"name":"a","attribs":{"href":"mailto:m.barkoulas@imperial.ac.uk"},"children":["m.barkoulas@imperial.ac.uk"]},")"]},{"name":"Fragment","attribs":[],"children":["Upon request (",{"name":"a","attribs":{"href":"mailto:m.barkoulas@imperial.ac.uk"},"children":["m.barkoulas@imperial.ac.uk"]},")"]},{"name":"Fragment","attribs":[],"children":["Upon request (",{"name":"a","attribs":{"href":"mailto:m.barkoulas@imperial.ac.uk"},"children":["m.barkoulas@imperial.ac.uk"]},")"]}],"minWidth":200}],"filterable":true,"searchable":true,"pagination":false,"bordered":true,"striped":true,"compact":true,"className":"catalogue-reactable","theme":{"color":"var(--catalogue-ink)","backgroundColor":"var(--catalogue-surface)","borderColor":"var(--catalogue-line)","stripedColor":"var(--catalogue-alternate)","highlightColor":"var(--catalogue-target-bg)","style":{"fontFamily":"inherit","fontSize":"0.85rem"},"headerStyle":{"background":"var(--catalogue-heading-bg)","color":"var(--catalogue-ink)"},"inputStyle":{"background":"var(--catalogue-surface)","color":"var(--catalogue-ink)","borderColor":"var(--catalogue-field-border)"}},"elementId":"transgenics-table","dataKey":"aece2f25818710ab1e4db39aee1a48f6"},"children":[]},"class":"reactR_markup"},"evals":["tag.attribs.columns.3.filterMethod","tag.attribs.columns.3.filterInput.attribs.onChange","tag.attribs.columns.4.filterMethod","tag.attribs.columns.4.filterInput.attribs.onChange","tag.attribs.columns.5.filterMethod","tag.attribs.columns.5.filterInput.attribs.onChange","tag.attribs.columns.7.filterMethod","tag.attribs.columns.7.filterInput.attribs.onChange"],"jsHooks":[]}</script>
+</div>
+</div>
+</figure>
+</div>
+</div>
+
+
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const a = window.document.createElement('a');
+      a.classList.add('top-right');
+      a.classList.add('quarto-color-scheme-toggle');
+      a.href = "";
+      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      a.appendChild(i);
+      window.document.body.appendChild(a);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>Companion resource for <em>Targeted DamID-seq for versatile cell-type specific chromatin profiling</em></p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+      <ul class="footer-items list-unstyled">
+    <li class="nav-item">
+    <a class="nav-link" href="./plasmids.html">
+<p>Plasmids</p>
+</a>
+  </li>  
+    <li class="nav-item">
+    <a class="nav-link" href="./transgenics.html">
+<p>Transgenics</p>
+</a>
+  </li>  
+    <li class="nav-item">
+    <a class="nav-link" href="https://github.com/JvdAlab/TaDaSeq-Reagents/issues">
+<p>Report an issue</p>
+</a>
+  </li>  
+</ul>
+    </div>
+  </div>
+</footer>
+<script src="assets/catalog.js"></script>
+
+
+
+
+</body></html>

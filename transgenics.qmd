@@ -1,0 +1,127 @@
+---
+title: "Transgenic lines"
+subtitle: "Supplementary Table 2 · Genotypes, inserts, genomic insertion sites, and donor construct maps"
+format:
+  html:
+    include-after-body:
+      - text: '<script src="assets/catalog.js"></script>'
+---
+
+```{r}
+#| label: setup
+#| include: false
+
+source("R/catalogue_helpers.R")
+```
+
+```{r}
+#| label: load-data
+#| include: false
+
+transgenics <- read_catalogue(transgenic_file)
+plasmids <- read_catalogue(plasmid_file)
+insert_matches <- match_sequences(transgenics$Insert, "transgenics")
+```
+
+Search or filter by **Genotype**, **Insert**, **Application**, **Species**, **Genomic insertion site** (e.g. `attP2`, `attP40`, `VK00022`, `Rosa26`), **Expression control**, or **Source (lab)**. **Insert** names link directly to the corresponding construct in [Supplementary Table 1 (Plasmids)](plasmids.html), and the download icon beside each insert downloads its donor sequence map. Transgenic *Drosophila* strains have been deposited with the **Vienna Drosophila Resource Centre (VDRC)**; mouse and *C. elegans* lines are available upon request from the indicated laboratory.
+
+```{r}
+#| label: transgenics-toolbar
+
+htmltools::div(
+  class = "catalogue-toolbar",
+  htmltools::div(
+    class = "catalogue-actions",
+    download_link(
+      sequence_archive_file,
+      bi_icon("file-earmark-zip"),
+      "All sequence maps (.zip)",
+      class = "catalogue-btn"
+    ),
+    download_link(
+      transgenic_file,
+      bi_icon("file-earmark-spreadsheet"),
+      "Download Table S2 (.xlsx)",
+      class = "catalogue-btn"
+    )
+  )
+)
+```
+
+```{r}
+#| label: tbl-transgenics
+#| tbl-cap: "Targeted DamID-seq transgenic lines, inserts, genomic insertion sites, expression control systems, and donor construct maps."
+
+transgenic_table <- data.frame(
+  Genotype = transgenics$Genotype,
+  Insert = transgenics$Insert,
+  Application = transgenics$Application,
+  Species = normalise_species(transgenics$Species),
+  `Genomic insertion site` = normalise_insertion_site(transgenics[["Genomic insertion site"]]),
+  `Expression control` = normalise_expression_control(transgenics$Inducibility),
+  References = transgenics$References,
+  `Source (lab)` = transgenics[["Source (lab)"]],
+  Availability = transgenics$Availability,
+  check.names = FALSE,
+  stringsAsFactors = FALSE
+)
+
+select_filter <- select_filter_input("transgenics-table")
+plasmid_names <- plasmids$Plasmid
+
+reactable::reactable(
+  transgenic_table,
+  searchable = TRUE,
+  sortable = TRUE,
+  filterable = TRUE,
+  pagination = FALSE,
+  bordered = TRUE,
+  striped = TRUE,
+  compact = TRUE,
+  wrap = TRUE,
+  elementId = "transgenics-table",
+  class = "catalogue-reactable",
+  defaultColDef = reactable::colDef(minWidth = 140, cell = display_value),
+  columns = list(
+    Genotype = reactable::colDef(
+      minWidth = 285,
+      sticky = "left",
+      cell = function(value, index) {
+        htmltools::tags$span(
+          id = paste0("transgenic-row-", attr(transgenics, "source_rows")[index]),
+          tabindex = -1,
+          display_value(value)
+        )
+      }
+    ),
+    Insert = reactable::colDef(
+      minWidth = 265,
+      cell = function(value, index) insert_name_cell(value, insert_matches[index, ], plasmid_names)
+    ),
+    Application = reactable::colDef(minWidth = 205),
+    Species = reactable::colDef(
+      minWidth = 195,
+      filterInput = select_filter,
+      filterMethod = exact_filter_method
+    ),
+    `Genomic insertion site` = reactable::colDef(
+      minWidth = 165,
+      filterInput = select_filter,
+      filterMethod = exact_filter_method
+    ),
+    `Expression control` = reactable::colDef(
+      minWidth = 160,
+      filterInput = select_filter,
+      filterMethod = exact_filter_method
+    ),
+    References = reactable::colDef(minWidth = 260, cell = reference_cell),
+    `Source (lab)` = reactable::colDef(
+      minWidth = 160,
+      filterInput = select_filter,
+      filterMethod = exact_filter_method
+    ),
+    Availability = reactable::colDef(minWidth = 200, cell = availability_cell)
+  ),
+  theme = catalogue_theme
+)
+```

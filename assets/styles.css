@@ -1,0 +1,428 @@
+/* Styling for the TaDa-seq Reagent Toolbox website, unified Bootstrap Icons, and reactable tables. */
+:root {
+  --catalogue-ink: var(--bs-body-color, #373a3c);
+  --catalogue-accent: var(--bs-link-color, #2780e3);
+  --catalogue-muted: #596671;
+  --catalogue-line: #dee2e6;
+  --catalogue-surface: #ffffff;
+  --catalogue-alternate: #f8fafb;
+  --catalogue-heading-bg: #edf2f7;
+  --catalogue-field-border: #aab6c2;
+  --catalogue-target-bg: #e5f0ff;
+  --catalogue-btn-bg: #eff6ff;
+  --catalogue-btn-fg: #1d4ed8;
+  --catalogue-btn-border: #93c5fd;
+  --catalogue-btn-hover-bg: #dbeafe;
+  --catalogue-btn-hover-border: #2563eb;
+}
+
+body.quarto-dark {
+  --catalogue-ink: #dce3eb;
+  --catalogue-accent: #8ab4f8;
+  --catalogue-muted: #aebbc8;
+  --catalogue-line: #3b4653;
+  --catalogue-surface: #1d242d;
+  --catalogue-alternate: #202833;
+  --catalogue-heading-bg: #252d38;
+  --catalogue-field-border: #66788e;
+  --catalogue-target-bg: #263e59;
+  --catalogue-btn-bg: #1d3149;
+  --catalogue-btn-fg: #93c5fd;
+  --catalogue-btn-border: #3b6ea5;
+  --catalogue-btn-hover-bg: #264160;
+  --catalogue-btn-hover-border: #60a5fa;
+}
+
+/* Minimal bordered header with crisp contrast in light and dark modes */
+.navbar,
+.navbar[data-bs-theme="dark"] {
+  background-color: #f3f5f8 !important;
+  border-bottom: 1px solid #cbd5e1;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
+  --bs-navbar-brand-color: #111827;
+  --bs-navbar-brand-hover-color: #1d4ed8;
+  --bs-navbar-color: #1f2937;
+  --bs-navbar-hover-color: #1d4ed8;
+  --bs-navbar-active-color: #1d4ed8;
+}
+
+.navbar .navbar-brand {
+  color: var(--bs-navbar-brand-color);
+  font-weight: 600;
+}
+
+.navbar .nav-link.active {
+  font-weight: 600;
+}
+
+body.quarto-dark .navbar,
+body.quarto-dark .navbar[data-bs-theme="dark"] {
+  background-color: #1e2631 !important;
+  border-bottom-color: #3b4653;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+  --bs-navbar-brand-color: #f2f5f8;
+  --bs-navbar-brand-hover-color: #8ab4f8;
+  --bs-navbar-color: #e2e8f0;
+  --bs-navbar-hover-color: #8ab4f8;
+  --bs-navbar-active-color: #8ab4f8;
+}
+
+/* Unified Bootstrap Icons styling across navbar (hamburger, GitHub, light/dark toggle, and search) */
+.navbar .navbar-container {
+  gap: 0.25rem;
+}
+
+.navbar .quarto-navbar-tools,
+.navbar #quarto-search {
+  display: inline-flex;
+  align-items: center;
+}
+
+@media (max-width: 991.98px) {
+  .navbar .navbar-toggler {
+    display: inline-flex;
+    align-items: center;
+  }
+}
+
+.navbar .nav-item.compact .nav-link .bi,
+.navbar .quarto-navbar-tools .quarto-navigation-tool,
+.navbar #quarto-search .aa-DetachedSearchButton .aa-DetachedSearchButtonIcon,
+.navbar .navbar-toggler {
+  color: var(--bs-navbar-color);
+  transition: color 0.15s ease-in-out;
+}
+
+.navbar .nav-item.compact .nav-link:hover .bi,
+.navbar .quarto-navbar-tools .quarto-navigation-tool:hover,
+.navbar #quarto-search .aa-DetachedSearchButton:hover .aa-DetachedSearchButtonIcon,
+.navbar .navbar-toggler:hover {
+  color: var(--bs-navbar-hover-color);
+}
+
+/* Consistent right-side grouping of light/dark toggle + search across mobile and desktop */
+.navbar .navbar-toggler {
+  order: 1 !important;
+  padding: 0.25rem 0.4rem;
+  border: 0;
+  box-shadow: none !important;
+}
+
+.navbar .navbar-brand-container {
+  order: 2 !important;
+  min-width: 0;
+  max-width: calc(100% - 145px);
+}
+
+.navbar .navbar-brand-container .navbar-title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.navbar .quarto-navbar-tools {
+  order: 3 !important;
+  margin-left: auto !important;
+}
+
+.navbar #quarto-search {
+  order: 4 !important;
+  margin-left: 0.15rem !important;
+}
+
+.navbar .navbar-collapse {
+  order: 20 !important;
+}
+
+@media (min-width: 992px) {
+  .navbar .navbar-toggler {
+    display: none !important;
+  }
+  .navbar .navbar-brand-container {
+    order: 1 !important;
+    max-width: none;
+    margin-right: 1rem !important;
+  }
+  .navbar .navbar-collapse {
+    order: 2 !important;
+  }
+  .navbar .quarto-navbar-tools {
+    order: 3 !important;
+    margin-left: 0.35rem !important;
+  }
+  .navbar #quarto-search {
+    order: 4 !important;
+    margin-left: 0.25rem !important;
+  }
+}
+
+/* Match mobile hamburger icon to Bootstrap Icons (bi-list / bi-x-lg) */
+.navbar .navbar-toggler-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.25rem;
+  height: 1.25rem;
+  background-image: none !important;
+}
+
+.navbar .navbar-toggler-icon::before {
+  font-family: "bootstrap-icons" !important;
+  font-style: normal;
+  font-weight: 400;
+  font-size: 1.25rem;
+  line-height: 1;
+  content: "\f479"; /* bi-list */
+  color: currentColor;
+}
+
+.navbar .navbar-toggler[aria-expanded="true"] .navbar-toggler-icon::before {
+  font-size: 1rem;
+  content: "\f659"; /* bi-x-lg */
+}
+
+/* Light/dark mode indicator icon next to Quarto's toggle switch */
+.navbar .quarto-color-scheme-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.25rem 0.35rem !important;
+  text-decoration: none;
+  line-height: 1;
+}
+
+.navbar .quarto-color-scheme-toggle::before {
+  font-family: "bootstrap-icons" !important;
+  font-style: normal;
+  font-weight: 400;
+  font-size: 1rem;
+  line-height: 1;
+  display: inline-block;
+  content: "\f5a2"; /* bi-sun in light mode */
+  color: currentColor;
+}
+
+.navbar .quarto-color-scheme-toggle.alternate::before {
+  content: "\f496"; /* bi-moon-stars in dark mode */
+}
+
+/* Render Quarto's toggle switch itself using matching Bootstrap Icons font glyph */
+.navbar .quarto-color-scheme-toggle .bi {
+  display: inline-flex;
+  align-items: center;
+  line-height: 1;
+}
+
+.navbar .quarto-color-scheme-toggle:not(.alternate) .bi::before {
+  background-image: none !important;
+  font-family: "bootstrap-icons" !important;
+  font-style: normal;
+  font-weight: 400;
+  font-size: 1.15rem;
+  width: auto;
+  height: auto;
+  line-height: 1;
+  content: "\f5d5"; /* bi-toggle-off */
+  color: currentColor;
+}
+
+.navbar .quarto-color-scheme-toggle.alternate .bi::before {
+  background-image: none !important;
+  font-family: "bootstrap-icons" !important;
+  font-style: normal;
+  font-weight: 400;
+  font-size: 1.15rem;
+  width: auto;
+  height: auto;
+  line-height: 1;
+  content: "\f5d6"; /* bi-toggle-on */
+  color: currentColor;
+}
+
+/* Match navbar search icon to Bootstrap Icons (bi-search) */
+.navbar #quarto-search .aa-DetachedSearchButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.25rem 0.45rem;
+}
+
+.navbar #quarto-search .aa-DetachedSearchButtonIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: auto;
+  height: auto;
+}
+
+.navbar #quarto-search .aa-DetachedSearchButtonIcon svg {
+  display: none !important;
+}
+
+.navbar #quarto-search .aa-DetachedSearchButtonIcon::before {
+  font-family: "bootstrap-icons" !important;
+  font-style: normal;
+  font-weight: 400;
+  font-size: 1rem;
+  line-height: 1;
+  content: "\f52a"; /* bi-search */
+  color: currentColor;
+}
+
+/* Table toolbar and download actions */
+.catalogue-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0.5rem;
+  margin: 0.75rem 0 0.6rem;
+}
+
+.catalogue-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.catalogue-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 0.38rem 0.85rem;
+  border-radius: 999px;
+  border: 1px solid var(--catalogue-btn-border);
+  background: var(--catalogue-btn-bg);
+  color: var(--catalogue-btn-fg);
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.15s ease-in-out, border-color 0.15s ease-in-out, color 0.15s ease-in-out;
+}
+
+.catalogue-btn:hover {
+  background: var(--catalogue-btn-hover-bg);
+  border-color: var(--catalogue-btn-hover-border);
+  color: var(--catalogue-btn-fg);
+  text-decoration: none;
+}
+
+/* Right-hand TOC active section highlight in both light and dark modes */
+.sidebar nav[role="doc-toc"] ul > li > a.active,
+.sidebar nav[role="doc-toc"] ul > li > ul > li > a.active {
+  border-left: 2px solid #1d4ed8;
+  color: #1d4ed8 !important;
+  font-weight: 600;
+}
+
+body.quarto-dark .sidebar nav[role="doc-toc"] > ul a {
+  border-left-color: #3b4653;
+  color: #9aa7b8;
+}
+
+body.quarto-dark .sidebar nav[role="doc-toc"] ul > li > a.active,
+body.quarto-dark .sidebar nav[role="doc-toc"] ul > li > ul > li > a.active {
+  border-left: 2px solid #8ab4f8;
+  color: #8ab4f8 !important;
+  font-weight: 600;
+}
+
+body.quarto-dark .sidebar nav[role="doc-toc"] ul > li > a:hover,
+body.quarto-dark .sidebar nav[role="doc-toc"] ul > li > ul > li > a:hover {
+  color: #8ab4f8 !important;
+}
+
+/* Subtle inline download icon next to linked Plasmid / Insert names */
+.plasmid-download-link {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.35rem;
+  text-decoration: none;
+}
+
+.plasmid-download-link:hover {
+  text-decoration: underline;
+}
+
+.inline-dl-glyph {
+  font-size: 0.8em;
+  opacity: 0.75;
+  flex-shrink: 0;
+}
+
+.plasmid-download-link:hover .inline-dl-glyph {
+  opacity: 1;
+}
+
+.name-with-download {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.35rem;
+}
+
+.inline-dl-icon {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.85em;
+  color: var(--catalogue-muted);
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.inline-dl-icon:hover {
+  color: var(--catalogue-accent);
+  text-decoration: none;
+}
+
+/* Reactable table layout and filters */
+.catalogue-reactable {
+  max-width: 100%;
+  margin-block: 0.5rem 1.5rem;
+}
+
+.catalogue-reactable :is(.rt-th, .rt-td) {
+  overflow-wrap: anywhere;
+  line-height: 1.45;
+}
+
+.catalogue-reactable :is(.rt-filter, .rt-search) input,
+.catalogue-select-filter {
+  width: 100%;
+  height: 1.85rem;
+  padding: 0.15rem 0.35rem;
+  font-size: 0.8rem;
+  color: var(--catalogue-ink);
+  background: var(--catalogue-surface);
+  border: 1px solid var(--catalogue-field-border);
+  border-radius: 0.25rem;
+}
+
+.catalogue-reactable input::placeholder {
+  color: var(--catalogue-muted);
+  opacity: 1;
+}
+
+.catalogue-reactable .rt-thead {
+  background: var(--catalogue-heading-bg);
+}
+
+.catalogue-reactable :target {
+  background: var(--catalogue-target-bg);
+  outline: 2px solid var(--catalogue-accent);
+  outline-offset: 2px;
+  border-radius: 0.2rem;
+}
+
+.catalogue-reactable .rt-td:first-child {
+  font-weight: 600;
+}
+
+.catalogue-reactable .rt-tr-striped,
+.catalogue-reactable .rt-tr-striped-sticky {
+  background-color: var(--catalogue-alternate) !important;
+}
+
+.catalogue-reactable .rt-td-sticky {
+  background-color: inherit;
+}

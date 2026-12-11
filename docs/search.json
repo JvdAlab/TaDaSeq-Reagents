@@ -1,0 +1,44 @@
+[
+  {
+    "objectID": "transgenics.html",
+    "href": "transgenics.html",
+    "title": "Transgenic lines",
+    "section": "",
+    "text": "Search or filter by Genotype, Insert, Application, Species, Genomic insertion site (e.g. attP2, attP40, VK00022, Rosa26), Expression control, or Source (lab). Insert names link directly to the corresponding construct in Supplementary Table 1 (Plasmids), and the download icon beside each insert downloads its donor sequence map. Transgenic Drosophila strains have been deposited with the Vienna Drosophila Resource Centre (VDRC); mouse and C. elegans lines are available upon request from the indicated laboratory.\n\n\n\n\n\n\nAll sequence maps (.zip)\n\n\n\nDownload Table S2 (.xlsx)\n\n\n\n\n\n\n\n\n\nTable 1: Targeted DamID-seq transgenic lines, inserts, genomic insertion sites, expression control systems, and donor construct maps."
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "TaDa-seq Reagent Toolbox",
+    "section": "",
+    "text": "Targeted DNA adenine methylation identification sequencing (TaDa-seq) has emerged as a powerful approach for cell-type-specific genome-wide profiling of an increasing number of genomic and chromatin features. Unlike alternative methods, TaDa-seq profiles binding in unfixed living cells and requires low cell numbers, without need for cell-sorting or highly-specific antibodies. In TaDa-seq, a chromatin-associated protein is fused to an E. coli DNA adenine methylase (Dam) and expressed under temporal and spatial control. Wherever the Dam-fusion protein associates with DNA, it methylates nearby GATC-motifs, which can be detected with high sensitivity and specificity through DNA adenine methylation identification (DamID).\nThis site provides interactive versions of Supplementary Table 1 (plasmids) and Supplementary Table 2 (transgenic lines) accompanying “Targeted DamID-seq for versatile cell-type specific chromatin profiling”, together with downloadable annotated sequence maps."
+  },
+  {
+    "objectID": "index.html#interactive-tables",
+    "href": "index.html#interactive-tables",
+    "title": "TaDa-seq Reagent Toolbox",
+    "section": "Interactive tables",
+    "text": "Interactive tables\n\nPlasmids (Supplementary Table 1): Search and filter constructs by application, species, delivery method, expression control, or contributing laboratory. Click any linked plasmid name to download its annotated sequence map.\nTransgenic lines (Supplementary Table 2): Search and filter transgenic D. melanogaster, M. musculus, and C. elegans lines by genotype, insert, insertion site, expression control, or laboratory. Insert names are linked to Table S1, with direct donor-map downloads beside each insert."
+  },
+  {
+    "objectID": "index.html#downloads",
+    "href": "index.html#downloads",
+    "title": "TaDa-seq Reagent Toolbox",
+    "section": "Downloads",
+    "text": "Downloads\n\nSupplementary Table 1 — Plasmids (.xlsx)\nSupplementary Table 2 — Transgenic lines (.xlsx)\nComplete plasmid sequence archive (.zip)\n\nSequence maps are provided in .dna (SnapGene), .gb (GenBank), and .xdna (Serial Cloner) formats, which can be opened with SnapGene Viewer, Benchling, or ApE."
+  },
+  {
+    "objectID": "index.html#resource-availability-and-citation",
+    "href": "index.html#resource-availability-and-citation",
+    "title": "TaDa-seq Reagent Toolbox",
+    "section": "Resource availability and citation",
+    "text": "Resource availability and citation\nAccompanying manuscript:\n\nJohnson, J.C.*, Storer, F.E.T.*, Dubal, D.*, Ray, A.*, Dhawanjewar, A.*, Newland, J.W.*, Bailey, D.M.D., Petridi, S., Hynes-Allen, A., Coenen, S.N., Sun, D., Wit, N., Wee, C., Matus, D.Q., Sato, Y., Rawlins, E.L., Staels, W., Barkoulas, M., Kitazawa, T., Spéder, P., Kaji, K., Landgraf, M., Marshall, O.J.§, Southall, T.D.§, and van den Ameele, J.§ Targeted DamID-seq for versatile cell-type specific chromatin profiling.\n\n*Contributed equally; §Corresponding authors.\nCorresponding authors: Jelle van den Ameele, Tony D. Southall, Owen J. Marshall\nTo report a discrepancy, update a repository accession, or contribute additional TaDa-seq reagents, please open an issue on GitHub."
+  },
+  {
+    "objectID": "plasmids.html",
+    "href": "plasmids.html",
+    "title": "Plasmids",
+    "section": "",
+    "text": "Search across all columns or filter by Species, Delivery method, Expression control, or Source (lab), and click any column heading to sort. Click any linked plasmid name to download its annotated sequence map (.dna, .gb, or .xdna).\n\n\n\n\n\n\nAll sequence maps (.zip)\n\n\n\nDownload Table S1 (.xlsx)\n\n\n\n\n\n\n\n\n\nTable 1: Targeted DamID-seq plasmids, chromatin modalities, delivery systems, expression control, and annotated sequence maps."
+  }
+]

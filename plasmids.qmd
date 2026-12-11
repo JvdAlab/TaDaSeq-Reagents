@@ -1,0 +1,115 @@
+---
+title: "Plasmids"
+subtitle: "Supplementary Table 1 · TaDa-seq constructs, applications, and annotated sequence maps"
+format:
+  html:
+    include-after-body:
+      - text: '<script src="assets/catalog.js"></script>'
+---
+
+```{r}
+#| label: setup
+#| include: false
+
+source("R/catalogue_helpers.R")
+```
+
+```{r}
+#| label: load-data
+#| include: false
+
+plasmids <- read_catalogue(plasmid_file)
+plasmid_matches <- match_sequences(plasmids$Plasmid, "plasmids")
+```
+
+Search across all columns or filter by **Species**, **Delivery method**, **Expression control**, or **Source (lab)**, and click any column heading to sort. Click any linked plasmid name to download its annotated sequence map (`.dna`, `.gb`, or `.xdna`).
+
+```{r}
+#| label: plasmids-toolbar
+
+htmltools::div(
+  class = "catalogue-toolbar",
+  htmltools::div(
+    class = "catalogue-actions",
+    download_link(
+      sequence_archive_file,
+      bi_icon("file-earmark-zip"),
+      "All sequence maps (.zip)",
+      class = "catalogue-btn"
+    ),
+    download_link(
+      plasmid_file,
+      bi_icon("file-earmark-spreadsheet"),
+      "Download Table S1 (.xlsx)",
+      class = "catalogue-btn"
+    )
+  )
+)
+```
+
+```{r}
+#| label: tbl-plasmids
+#| tbl-cap: "Targeted DamID-seq plasmids, chromatin modalities, delivery systems, expression control, and annotated sequence maps."
+
+plasmid_table <- data.frame(
+  Plasmid = plasmids$Plasmid,
+  Application = plasmids$Application,
+  Species = normalise_species(plasmids$Species),
+  `Delivery method` = normalise_delivery_method(plasmids[["Delivery method"]]),
+  `Expression control` = normalise_expression_control(plasmids$Inducibility),
+  References = plasmids$References,
+  `Source (lab)` = plasmids[["Source (lab)"]],
+  Availability = plasmids$Availability,
+  check.names = FALSE,
+  stringsAsFactors = FALSE
+)
+
+select_filter <- select_filter_input("plasmids-table")
+
+reactable::reactable(
+  plasmid_table,
+  searchable = TRUE,
+  sortable = TRUE,
+  filterable = TRUE,
+  pagination = FALSE,
+  bordered = TRUE,
+  striped = TRUE,
+  compact = TRUE,
+  wrap = TRUE,
+  elementId = "plasmids-table",
+  class = "catalogue-reactable",
+  defaultColDef = reactable::colDef(minWidth = 140, cell = display_value),
+  columns = list(
+    Plasmid = reactable::colDef(
+      minWidth = 285,
+      sticky = "left",
+      cell = function(value, index) plasmid_name_cell(value, plasmid_matches[index, ])
+    ),
+    Application = reactable::colDef(minWidth = 215),
+    Species = reactable::colDef(
+      minWidth = 195,
+      filterInput = select_filter,
+      filterMethod = exact_filter_method
+    ),
+    `Delivery method` = reactable::colDef(
+      minWidth = 190,
+      filterInput = select_filter,
+      filterMethod = exact_filter_method
+    ),
+    `Expression control` = reactable::colDef(
+      minWidth = 175,
+      filterInput = select_filter,
+      filterMethod = exact_filter_method
+    ),
+    References = reactable::colDef(minWidth = 250, cell = reference_cell),
+    `Source (lab)` = reactable::colDef(
+      minWidth = 160,
+      filterInput = select_filter,
+      filterMethod = exact_filter_method
+    ),
+    Availability = reactable::colDef(minWidth = 200, cell = availability_cell)
+  ),
+  theme = catalogue_theme
+)
+```
+

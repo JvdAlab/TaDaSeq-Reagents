@@ -1,0 +1,31 @@
+/* Dark companion palette for Quarto's built-in Cosmo theme. */
+/*-- scss:defaults --*/
+$body-bg: #171c23;
+$body-color: #dce3eb;
+$link-color: #8ab4f8;
+$headings-color: #f2f5f8;
+$navbar-bg: $body-bg;
+$navbar-fg: #f2f5f8;
+$sidebar-bg: #1d242d;
+$sidebar-fg: #d1d9e2;
+$toc-color: #c5cfda;
+$code-bg: #252d38;
+$code-color: #f2cb8f;
+$code-block-bg: #202833;
+
+/*-- scss:rules --*/
+.quarto-dark table {
+  color: $body-color;
+}
+
+.quarto-dark thead,
+.quarto-dark tr,
+.quarto-dark th,
+.quarto-dark td {
+  border-color: #3b4653;
+}
+
+.quarto-dark blockquote {
+  color: #c5cfda;
+  border-left-color: #66788e;
+}
