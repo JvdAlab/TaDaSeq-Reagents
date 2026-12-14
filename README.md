@@ -9,7 +9,11 @@ Companion reagent catalogue for *"Targeted DamID-seq for versatile cell-type spe
 
 ## Overview
 
-Targeted DNA adenine methylation identification sequencing (TaDa-seq) enables cell-type-specific, genome-wide profiling of chromatin features in unfixed living cells from low cell numbers, without cell sorting or antibodies. This repository hosts the interactive supplementary tables alongside the source spreadsheets and annotated construct sequence maps (`.dna`, `.gb`, and `.xdna`).
+Targeted DNA adenine methylation identification sequencing (TaDa-seq) enables cell-type-specific, genome-wide profiling of chromatin features in unfixed living cells from low cell numbers, without cell sorting or antibodies. Targeted DamID (TaDa) was developed by Tony Southall in Andrea Brand's lab at the Gurdon Institute, Cambridge, to profile protein–DNA interactions in specific cell types of Drosophila without isolating the cells (Southall et al., 2013). It builds on DamID (van Steensel and Henikoff, 2000) by expressing the Dam fusion as a second open reading frame, translated only rarely through ribosome reinitiation. This keeps Dam levels low enough under GAL4 control to avoid toxicity and saturating methylation. This repository hosts the interactive supplementary tables alongside the source spreadsheets and annotated construct sequence maps (`.dna`, `.gb`, and `.xdna`).
+
+- Southall, T.D., Gold, K.S., Egger, B., Davidson, C.M., Caygill, E.E., Marshall, O.J. and Brand, A.H. (2013). Cell-type-specific profiling of gene expression and chromatin binding without cell isolation: assaying RNA PolII occupancy in neural stem cells. Developmental Cell 26, 101–112.
+  
+- van Steensel, B. and Henikoff, S. (2000). Identification of in vivo DNA targets of chromatin proteins using tethered Dam methyltransferase. Nature Biotechnology 18, 424–428._
 
 ## Files
 
