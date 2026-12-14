@@ -25,7 +25,7 @@ _- van Steensel, B. and Henikoff, S. (2000). Identification of in vivo DNA targe
 
 - [`supplementary-data/`](supplementary-data/): Source spreadsheets (`plasmids.xlsx`, `transgenics.xlsx`)
 - [`sequence_maps/`](sequence_maps/): Individual annotated plasmid sequence maps (`.dna`, `.gb`, `.xdna`)
-- [`docs/`](docs/): Rendered Quarto website published via GitHub Pages (includes auto-generated [`sequence_maps.zip`](docs/supplementary-data/sequence_maps.zip))
+- [`site/`](site/): Quarto website sources built and deployed automatically to GitHub Pages via GitHub Actions
 
 ## Citation and contact
 
