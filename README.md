@@ -13,7 +13,7 @@ Targeted DNA adenine methylation identification sequencing (TaDa-seq) enables ce
 
 - Southall, T.D., Gold, K.S., Egger, B., Davidson, C.M., Caygill, E.E., Marshall, O.J. and Brand, A.H. (2013). Cell-type-specific profiling of gene expression and chromatin binding without cell isolation: assaying RNA PolII occupancy in neural stem cells. Developmental Cell 26, 101–112.
   
-- van Steensel, B. and Henikoff, S. (2000). Identification of in vivo DNA targets of chromatin proteins using tethered Dam methyltransferase. Nature Biotechnology 18, 424–428._
+- van Steensel, B. and Henikoff, S. (2000). Identification of in vivo DNA targets of chromatin proteins using tethered Dam methyltransferase. Nature Biotechnology 18, 424–428.
 
 ## Files
 
