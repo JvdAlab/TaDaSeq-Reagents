@@ -16,6 +16,7 @@ _- Southall, T.D., Gold, K.S., Egger, B., Davidson, C.M., Caygill, E.E., Marshal
 _- van Steensel, B. and Henikoff, S. (2000). Identification of in vivo DNA targets of chromatin proteins using tethered Dam methyltransferase. Nature Biotechnology 18, 424–428. https://pubmed.ncbi.nlm.nih.gov/10748524/_
 
 
+
 <p align="center">
   <img width="800" alt="Figure 1_v5_lower_res" src="https://github.com/user-attachments/assets/dfb61826-376c-4624-b38d-7d3ca5cf2eef" />
 </p>
