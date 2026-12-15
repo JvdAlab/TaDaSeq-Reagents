@@ -1,11 +1,13 @@
 # TaDa-seq Reagent Toolbox
 
-Companion reagent catalogue for *"Targeted DamID-seq for versatile cell-type specific chromatin profiling"*.
+Companion reagent catalogue for *"Targeted DamID-seq for versatile cell-type specific chromatin-profiling"*.
 
 **Browse the interactive resource:** [https://jvdalab.github.io/TaDaSeq-Reagents/](https://jvdalab.github.io/TaDaSeq-Reagents/)
 
 - [**Plasmids (Supplementary Table 1)**](https://jvdalab.github.io/TaDaSeq-Reagents/plasmids.html) — Search and filter constructs by application, species, delivery method, expression control, or laboratory, with direct sequence-map downloads.
 - [**Transgenic lines (Supplementary Table 2)**](https://jvdalab.github.io/TaDaSeq-Reagents/transgenics.html) — Search and filter transgenic *D. melanogaster*, *M. musculus*, and *C. elegans* lines, with cross-links to Table S1 and donor-map downloads.
+
+This repository is meant as a community resource, for everyone to contribute to. If you developed and plan to deposit broadly useful tools related to Targeted DamID-seq, please do reach out by email or leave a comment, and we can add them here. 
 
 ## Overview
 
@@ -31,7 +33,7 @@ _- van Steensel, B. and Henikoff, S. (2000). Identification of in vivo DNA targe
 
 **Accompanying manuscript**:
 
-> Johnson, J.C.\*, Storer, F.E.T.\*, Dubal, D.\*, Ray, A.\*, Dhawanjewar, A.\*, Newland, J.W.\*, Bailey, D.M.D., Petridi, S., Hynes-Allen, A., Coenen, S.N., Sun, D., Wit, N., Wee, C., Matus, D.Q., Sato, Y., Rawlins, E.L., Staels, W., Barkoulas, M., Kitazawa, T., Spéder, P., Kaji, K., Landgraf, M., Marshall, O.J.§, Southall, T.D.§, and van den Ameele, J.§ *Targeted DamID-seq for versatile cell-type specific chromatin profiling*.
+> Johnson, J.C.\*, Storer, F.E.T.\*, Dubal, D.\*, Dhawanjewar, A.\*, Ray, A.\*, Newland, J.W.\*, Bailey, D.M.D., Petridi, S., Hynes-Allen, A., Coenen, S.N., Sun, D., Wit, N., Wee, C., Matus, D.Q., Sato, Y., Rawlins, E.L., Staels, W., Barkoulas, M., Kitazawa, T., Spéder, P., Kaji, K., Landgraf, M., Marshall, O.J.§, Southall, T.D.§, and van den Ameele, J.§ *Targeted DamID-seq for versatile cell-type specific chromatin-profiling*.
 
 *Contributed equally (`*`); Corresponding authors (`§`):* [Jelle van den Ameele](mailto:jv361@cam.ac.uk), [Tony D. Southall](mailto:t.southall@imperial.ac.uk), [Owen J. Marshall](mailto:owen.marshall@utas.edu.au).
 
